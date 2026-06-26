@@ -2,1094 +2,434 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presupuestos</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Presupuestos · SERVI AGRO & MOTO MOLINA</title>
+
     <!-- Meta tags PWA -->
-    <meta name="theme-color" content="#208090">
+    <meta name="theme-color" content="#1a5276">
     <meta name="description" content="Genera presupuestos profesionales para SERVI AGRO y SERVI MOTO MOLINA">
     <meta name="application-name" content="Presupuestos">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Presupuestos">
-    <meta name="format-detection" content="telephone=no">
-    <meta name="mobile-web-app-capable" content="yes">
-    
-    <!-- Favicon y icons PWA -->
-    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTYgMEM3LjE3MyAwIDAgNy4xNzMgMCAxNlM3LjE3MyAzMiAxNiAzMmM4LjgyNyAwIDE2LTcuMTczIDE2LTE2UzI0LjgyNyAwIDE2IDB6IiBmaWxsPSIjMjA4MDkwIi8+PHBhdGggZD0iTTIxLjUgMTEuNUwxNi41IDZsLTUgNS41TDE2IDE3bC0zIDMtMi0yIDUtNSAzIDMgNS41LTUuNXoiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=">
-    <link rel="icon" type="image/png" sizes="16x16" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNOCAwQzMuNTgyIDAgMCAzLjU4MiAwIDhzMy41ODIgOCA4IDggOC0zLjU4MiA4LThTMTIuNDE4IDAgOCAweiIgZmlsbD0iIzIwODA5MCIvPjxwYXRoIGQ9Ik0xMC43NSA1Ljc1TDguMjUgM2wtMi41IDIuNzVMMCA3LjVsMS41IDEuNSAyLTIgMS41IDEuNSAyLjc1LTIuNzV6IiBmaWxsPSIjZmZmZmZmIi8+PC9zdmc+">
-    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTk2IDBDNDIuOTgxIDAgMCA0Mi45ODEgMCA5NnM0Mi45ODEgOTYgOTYgOTYgOTYtNDIuOTgxIDk2LTk2UzE0OS4wMTkgMCA5NiAweiIgZmlsbD0iIzIwODA5MCIvPjxwYXRoIGQ9Ik0xMjkgNzFMMTAyIDQ4bC0yNyAyM0w4NCAxMDFsLTE4IDE4LTEyLTEyIDMwLTMwIDE4IDE4IDMzLTI4eiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==">
-    <link rel="shortcut icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTYgMEM3LjE3MyAwIDAgNy4xNzMgMCAxNlM3LjE3MyAzMiAxNiAzMmM4LjgyNyAwIDE2LTcuMTczIDE2LTE2UzI0LjgyNyAwIDE2IDB6IiBmaWxsPSIjMjA4MDkwIi8+PHBhdGggZD0iTTIxLjUgMTEuNUwxNi41IDZsLTUgNS41TDE2IDE3bC0zIDMtMi0yIDUtNSAzIDMgNS41LTUuNXoiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=">
-    
-    <!-- Manifest PWA -->
-    <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIlByZXN1cHVlc3RvcyIsCiAgInNob3J0X25hbWUiOiAiUHJlc3VwdWVzdG9zIiwKICAiZGVzY3JpcHRpb24iOiAiR2VuZXJhIHByZXN1cHVlc3RvcyBwcm9mZXNpb25hbGVzIHBhcmEgU0VSVkkgQUdSTyB5IFNFUlZJIE1PVE8gTU9MSU5BIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMyMDgwOTAiLAogICJ0aGVtZV9jb2xvciI6ICIjMjA4MDkwIiwKICAib3JpZW50YXRpb24iOiAiYW55IiwKICAic2NvcGUiOiAiLiIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIZHBaSFJvUFNJeU5qQWlJR2hsYVdkb2REMGlNVEF5SWlCb1pXbG5hSFE5SWpFd01DSWdkbWxsZDBKdmVEMGlNVEV3SlRJZ01UQTVJajRtSTNoaE96d3ZjM1puSwp9Igp9">
-     <link rel="stylesheet" href="css/estilos.css">
-    <!-- Incluir jsPDF -->
+
+    <!-- Iconos (SVG inline para mayor rendimiento) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a5276'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-weight='bold'>$</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='24' fill='%231a5276'/><text x='96' y='120' font-size='80' text-anchor='middle' fill='white' font-weight='bold'>$</text></svg>">
+
+    <!-- Fuente profesional: Inter -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+    <!-- jsPDF y plugins -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
     
-  
 </head>
 <body>
-    <!-- Banner de estado offline -->
-    <div id="offlineStatus" class="offline-status">
-        ⚠️ Estás trabajando sin conexión. Los datos se guardarán localmente.
-    </div>
-    
-    <!-- Botón de instalación PWA -->
-    <button id="installButton" class="install-button">
-        📱 Instalar App
-    </button>
 
-    <!-- Modal para compartir por correo -->
+    <!-- Banner offline -->
+    <div id="offlineStatus" class="offline-status">
+        ⚠️ Estás sin conexión. Los datos se guardan localmente.
+    </div>
+
+    <!-- Botón instalación PWA -->
+    <button id="installButton" class="install-button">📱 Instalar App</button>
+
+    <!-- Modal correo -->
     <div id="emailModal" class="modal-overlay">
         <div class="modal">
             <div class="modal-header">
-                <h3 class="modal-title">📧 Enviar Presupuesto por Correo</h3>
+                <h3 class="modal-title">📧 Enviar por correo</h3>
                 <button class="modal-close" onclick="cerrarModalEmail()">×</button>
             </div>
-            
             <div class="form-group">
-                <label>Destinatario:</label>
-                <input type="email" id="emailDestinatario" placeholder="correo@cliente.com">
+                <label>Destinatario</label>
+                <input type="email" id="emailDestinatario" placeholder="cliente@correo.com">
             </div>
-            
             <div class="form-group">
-                <label>Asunto:</label>
+                <label>Asunto</label>
                 <input type="text" id="emailAsunto" placeholder="Asunto del correo">
             </div>
-            
             <div class="form-group">
-                <label>Mensaje adicional (opcional):</label>
-                <textarea id="emailMensaje" placeholder="Añade un mensaje personalizado..."></textarea>
+                <label>Mensaje adicional (opcional)</label>
+                <textarea id="emailMensaje" rows="3" placeholder="Escribe un mensaje personalizado..."></textarea>
             </div>
-            
             <div class="form-group">
-                <label>Vista previa del correo:</label>
+                <label>Vista previa</label>
                 <div id="emailPreview" class="email-preview"></div>
             </div>
-            
             <div class="email-actions">
                 <button class="btn btn-secondary" onclick="cerrarModalEmail()">Cancelar</button>
-                <button class="btn btn-email" onclick="enviarCorreo()">📤 Enviar Correo</button>
+                <button class="btn btn-email" onclick="enviarCorreo()">📤 Enviar</button>
             </div>
         </div>
     </div>
 
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
     <div class="container">
-   <header>
-  <div class="header-left">
-    <img src="./logo.png" alt="Logo de la empresa" class="header-logo">
-
-    <div class="header-text">
-      <h1>PRESUPUESTOS</h1>
-      <p class="subtitle">Version actualizada 1.0</p>
-    </div>
-  </div>
-
-  <div class="business-selector">
-    <div class="business-badge" id="currentBusiness">
-      <span class="business-name-servi">SERVI</span>
-      <span class="business-name-agro">AGRO</span>
-    </div>
-  </div>
-</header>
-
+        <header>
+            <div class="header-left">
+                <div class="header-logo" id="logoEmpresa">
+                    <!-- SVG dinámico con JavaScript -->
+                </div>
+                <div class="header-text">
+                    <h1>PRESUPUESTOS</h1>
+                    <p class="subtitle">Versión 2.0 · Profesional</p>
+                </div>
+            </div>
+            <div class="business-selector">
+                <div class="business-badge" id="currentBusiness">
+                    <span class="servi">SERVI</span>
+                    <span class="agro">AGRO</span>
+                </div>
+            </div>
+        </header>
 
         <div class="layout">
-            <!-- Panel Izquierdo: Formulario -->
+            <!-- Panel izquierdo: formulario -->
             <div class="panel">
-                <div class="section-title">Seleccionar Razón Social</div>
+                <div class="section-title">Razón social</div>
                 <div class="business-options">
                     <button class="business-btn active" onclick="cambiarRazonSocial('serviagro')">
-                        <span class="business-name-servi">SERVI</span> <span class="business-name-agro">AGRO</span>
+                        <span class="servi">SERVI</span> <span class="agro">AGRO</span>
                     </button>
                     <button class="business-btn" onclick="cambiarRazonSocial('servimoto')">
-                        <span class="business-name-servi">SERVI</span> <span class="business-name-moto">MOTO MOLINA</span>
+                        <span class="servi">SERVI</span> <span class="moto">MOTO MOLINA</span>
                     </button>
                 </div>
 
-                <div class="section-title">Datos de la Empresa</div>
+                <div class="section-title">Datos de la empresa</div>
                 <div class="form-group">
-                    <label>Empresa / Tu Negocio</label>
-                    <input type="text" id="empresaNombre" placeholder="ej: Tech Solutions SpA">
+                    <label>Nombre</label>
+                    <input type="text" id="empresaNombre" placeholder="ej. SERVI AGRO">
                 </div>
                 <div class="form-group">
-                    <label>RUT / Identificación</label>
-                    <input type="text" id="empresaRut" placeholder="ej: 12.345.678-9">
+                    <label>RUT</label>
+                    <input type="text" id="empresaRut" placeholder="12.345.678-9">
                 </div>
                 <div class="form-group">
                     <label>Dirección</label>
-                    <input type="text" id="empresaDireccion" placeholder="ej: Av. Principal 123, Santiago">
+                    <input type="text" id="empresaDireccion" placeholder="Calle 123, Ciudad">
                 </div>
                 <div class="form-group">
-                    <label>Email / Teléfono</label>
-                    <input type="text" id="empresaContacto" placeholder="ej: contacto@empresa.com">
+                    <label>Contacto (email/teléfono)</label>
+                    <input type="text" id="empresaContacto" placeholder="contacto@empresa.com">
                 </div>
 
-                <div class="section-title" style="margin-top: 20px;">Datos del Cliente</div>
+                <div class="section-title" style="margin-top: 12px;">Datos del cliente</div>
                 <div class="form-group">
-                    <label>Nombre Cliente</label>
-                    <input type="text" id="clienteNombre" placeholder="ej: Juan García">
+                    <label>Nombre</label>
+                    <input type="text" id="clienteNombre" placeholder="Juan Pérez">
                 </div>
                 <div class="form-group">
-                    <label>Empresa Cliente</label>
-                    <input type="text" id="clienteEmpresa" placeholder="ej: ABC Ltda.">
+                    <label>Empresa</label>
+                    <input type="text" id="clienteEmpresa" placeholder="ABC Ltda.">
                 </div>
                 <div class="form-group">
-                    <label>Dirección / Ubicación</label>
-                    <input type="text" id="clienteDireccion" placeholder="ej: Av. Principal 123, Santiago">
+                    <label>Dirección</label>
+                    <input type="text" id="clienteDireccion" placeholder="Calle 456, Ciudad">
                 </div>
                 <div class="form-group">
-                    <label>Email / Teléfono</label>
-                    <input type="text" id="clienteContacto" placeholder="ej: cliente@empresa.com">
+                    <label>Contacto</label>
+                    <input type="text" id="clienteContacto" placeholder="cliente@correo.com">
                 </div>
 
-                <div class="section-title" style="margin-top: 20px;">Agregar Items</div>
+                <div class="section-title" style="margin-top: 12px;">Agregar item</div>
                 <div class="form-group">
-                    <label>Descripción del Servicio/Producto</label>
-                    <input type="text" id="itemDescripcion" placeholder="ej: servicios,repuestos,etc.">
+                    <label>Descripción</label>
+                    <input type="text" id="itemDescripcion" placeholder="Servicio / producto">
                 </div>
-                <div class="form-group">
-                    <label>Cantidad</label>
-                    <input type="number" id="itemCantidad" placeholder="1" min="1" value="1">
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Cantidad</label>
+                        <input type="number" id="itemCantidad" value="1" min="1">
+                    </div>
+                    <div>
+                        <label>Valor unitario (CLP)</label>
+                        <input type="number" id="itemValor" placeholder="0" min="0" step="1000">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Valor Unitario (CLP)</label>
-                    <input type="number" id="itemValor" placeholder="0" min="0" step="1000">
-                </div>
-                <button class="btn btn-primary" onclick="agregarItem()">+ Agregar Item</button>
+                <button class="btn btn-primary" onclick="agregarItem()">+ Agregar item</button>
 
-                <!-- Sección de items recientes -->
                 <div id="recentItems" class="recent-items" style="display: none;">
-                    <div class="recent-items-title">Items Recientes (click para usar):</div>
+                    <div class="recent-items-title">Items recientes</div>
                     <div id="recentItemsList"></div>
                 </div>
 
-                <button class="btn btn-danger" onclick="limpiarFormulario()">Limpiar Presupuesto</button>
+                <button class="btn btn-danger" onclick="limpiarFormulario()">🗑️ Limpiar presupuesto</button>
             </div>
 
-            <!-- Panel Derecho: Preview -->
+            <!-- Panel derecho: vista previa -->
             <div class="panel">
-                <div class="section-title">Vista Previa del Presupuesto</div>
-                
-                <div id="successMessage" class="success-message" style="display: none;"></div>
+                <div class="section-title">Vista previa</div>
+                <div id="successMessage" class="success-message"></div>
 
                 <div id="budgetPreview">
                     <div class="empty-state">
-                        <div class="empty-state-icon">📝</div>
+                        <div class="empty-state-icon">📄</div>
                         <p>Completa los datos para generar el presupuesto</p>
                     </div>
                 </div>
 
                 <div class="export-buttons">
-                    <button class="btn btn-export" onclick="generarPDF()">📥 Descargar PDF</button>
-                    <button class="btn btn-export" onclick="imprimirPresupuesto()" style="background: #1c0580;">🖨️ Imprimir</button>
-                    <button class="btn btn-email" onclick="compartirPorCorreo()">📧 Enviar por Correo</button>
+                    <button class="btn btn-success" onclick="generarPDF()">📥 PDF</button>
+                    <button class="btn btn-print" onclick="imprimirPresupuesto()">🖨️ Imprimir</button>
+                    <button class="btn btn-email" onclick="compartirPorCorreo()">📧 Correo</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Contenedor oculto para impresión -->
-    <div id="printableBudget" class="print-only"></div>
+    <div id="printableBudget"></div>
 
     <script>
-        // Inicializar jsPDF
+        // ============================================================
+        //  JAVASCRIPT MEJORADO Y MODULAR
+        // ============================================================
+
         const { jsPDF } = window.jspdf;
 
-        // Variables PWA
-        let deferredPrompt;
-        let isOnline = navigator.onLine;
-
-        // Datos predefinidos de las razones sociales
-        const razonesSociales = {
+        // ---------- CONFIGURACIÓN ----------
+        const RAZONES_SOCIALES = {
             serviagro: {
-                nombre: "SERVI AGRO",
-                nombreFormateado: "<span class='budget-company-servi'>SERVI</span> <span class='budget-company-agro'>AGRO</span>",
-                rut: "13.156.369-8",
-                direccion: "Quechereguas 2356, Molina, Chile",
-                contacto: "servimotomolina@gmail.com - +56 9 1234 5678"
+                id: 'serviagro',
+                nombre: 'SERVI AGRO',
+                nombreFormateado: '<span class="servi">SERVI</span> <span class="agro">AGRO</span>',
+                rut: '13.156.369-8',
+                direccion: 'Quechereguas 2356, Molina, Chile',
+                contacto: 'servimotomolina@gmail.com - +56 9 1234 5678'
             },
             servimoto: {
-                nombre: "SERVI MOTO MOLINA",
-                nombreFormateado: "<span class='budget-company-servi'>SERVI</span> <span class='budget-company-moto'>MOTO MOLINA</span>",
-                rut: "13.156.369-8",
-                direccion: "Quechereguas 2356, Molina, Chile",
-                contacto: "servimotomolina@gmail.com - +56 9 8765 4321"
+                id: 'servimoto',
+                nombre: 'SERVI MOTO MOLINA',
+                nombreFormateado: '<span class="servi">SERVI</span> <span class="moto">MOTO MOLINA</span>',
+                rut: '13.156.369-8',
+                direccion: 'Quechereguas 2356, Molina, Chile',
+                contacto: 'servimotomolina@gmail.com - +56 9 8765 4321'
             }
         };
 
-        // Almacenamiento de datos
-        const storage = {
-            empresa: razonesSociales.serviagro, // Por defecto Servi-Agro
-            cliente: { 
-                nombre: '', 
-                empresa: '', 
-                direccion: '',
-                contacto: '' 
-            },
+        // ---------- ESTADO ----------
+        const DEFAULT_STATE = {
+            razonSocialActual: 'serviagro',
+            empresa: { ...RAZONES_SOCIALES.serviagro },
+            cliente: { nombre: '', empresa: '', direccion: '', contacto: '' },
             items: [],
             ultimoNumeroPresupuesto: 230,
-            itemsRecientes: [],
-            razonSocialActual: 'serviagro'
+            itemsRecientes: []
         };
 
-        // ========== FUNCIONALIDADES PWA ==========
+        let storage = { ...DEFAULT_STATE };
+        let deferredPrompt = null;
+        let isOnline = navigator.onLine;
 
-        // Detectar cambios en la conectividad
-        function updateOnlineStatus() {
-            isOnline = navigator.onLine;
-            const offlineStatus = document.getElementById('offlineStatus');
-            
-            if (!isOnline) {
-                offlineStatus.classList.add('show');
-                mostrarMensajeExito('⚠️ Modo offline activado. Los datos se guardarán localmente.');
-            } else {
-                offlineStatus.classList.remove('show');
-                mostrarMensajeExito('✅ Conexión restaurada.');
-            }
+        // ---------- DOM REFS ----------
+        const $ = id => document.getElementById(id);
+        const dom = {
+            logoEmpresa: $('logoEmpresa'),
+            currentBusiness: $('currentBusiness'),
+            empresaNombre: $('empresaNombre'),
+            empresaRut: $('empresaRut'),
+            empresaDireccion: $('empresaDireccion'),
+            empresaContacto: $('empresaContacto'),
+            clienteNombre: $('clienteNombre'),
+            clienteEmpresa: $('clienteEmpresa'),
+            clienteDireccion: $('clienteDireccion'),
+            clienteContacto: $('clienteContacto'),
+            itemDescripcion: $('itemDescripcion'),
+            itemCantidad: $('itemCantidad'),
+            itemValor: $('itemValor'),
+            recentItems: $('recentItems'),
+            recentItemsList: $('recentItemsList'),
+            budgetPreview: $('budgetPreview'),
+            successMessage: $('successMessage'),
+            printableBudget: $('printableBudget'),
+            emailModal: $('emailModal'),
+            emailDestinatario: $('emailDestinatario'),
+            emailAsunto: $('emailAsunto'),
+            emailMensaje: $('emailMensaje'),
+            emailPreview: $('emailPreview'),
+            offlineStatus: $('offlineStatus'),
+            installButton: $('installButton')
+        };
+
+        // ---------- UTILIDADES ----------
+        function mostrarMensaje(texto, tipo = 'success') {
+            const el = dom.successMessage;
+            el.textContent = texto;
+            el.className = 'success-message show';
+            if (tipo === 'error') el.style.background = '#f8d7da';
+            else el.style.background = '#d4edda';
+            clearTimeout(el._timeout);
+            el._timeout = setTimeout(() => { el.classList.remove('show'); }, 3000);
         }
 
-        // Registrar Service Worker para funcionalidad offline
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('data:application/javascript;base64,' + btoa(`
-                    self.addEventListener('install', (event) => {
-                        console.log('Service Worker instalado');
-                        self.skipWaiting();
-                    });
-
-                    self.addEventListener('activate', (event) => {
-                        console.log('Service Worker activado');
-                        event.waitUntil(clients.claim());
-                    });
-
-                    self.addEventListener('fetch', (event) => {
-                        // Podemos agregar estrategias de caché aquí si es necesario
-                        event.respondWith(fetch(event.request));
-                    });
-                `))
-                .then(registration => {
-                    console.log('Service Worker registrado con éxito:', registration.scope);
-                })
-                .catch(error => {
-                    console.log('Error al registrar Service Worker:', error);
-                });
-            });
+        function formatearMoneda(valor) {
+            return '$' + Number(valor).toLocaleString('es-CL');
         }
 
-        // Manejar la instalación de la PWA
-        window.addEventListener('beforeinstallprompt', (e) => {
-            // Prevenir que el navegador muestre el prompt automáticamente
-            e.preventDefault();
-            deferredPrompt = e;
-            
-            // Mostrar botón de instalación
-            const installButton = document.getElementById('installButton');
-            if (installButton) {
-                installButton.classList.add('show');
-                
-                installButton.addEventListener('click', () => {
-                    // Mostrar el prompt de instalación
-                    deferredPrompt.prompt();
-                    
-                    // Esperar a que el usuario responda al prompt
-                    deferredPrompt.userChoice.then((choiceResult) => {
-                        if (choiceResult.outcome === 'accepted') {
-                            console.log('Usuario aceptó la instalación');
-                            mostrarMensajeExito('✅ Aplicación instalada correctamente');
-                        } else {
-                            console.log('Usuario rechazó la instalación');
-                        }
-                        deferredPrompt = null;
-                        installButton.classList.remove('show');
-                    });
-                });
-            }
-        });
-
-        // Detectar si la app ya está instalada
-        window.addEventListener('appinstalled', () => {
-            console.log('Aplicación instalada');
-            const installButton = document.getElementById('installButton');
-            if (installButton) {
-                installButton.classList.remove('show');
-            }
-            deferredPrompt = null;
-        });
-
-        // Verificar si ya está instalada
-        if (window.matchMedia('(display-mode: standalone)').matches || 
-            window.navigator.standalone === true) {
-            console.log('Aplicación ya instalada');
-            const installButton = document.getElementById('installButton');
-            if (installButton) {
-                installButton.classList.remove('show');
-            }
-        }
-
-        // Event listeners para estado de conexión
-        window.addEventListener('online', updateOnlineStatus);
-        window.addEventListener('offline', updateOnlineStatus);
-
-        // Inicializar estado de conexión
-        updateOnlineStatus();
-
-        // ========== FUNCIONALIDAD DE CORREO ==========
-
-        // Función para abrir modal de correo
-        function compartirPorCorreo() {
-            if (storage.items.length === 0) {
-                alert('Agrega items al presupuesto antes de compartirlo por correo');
-                return;
-            }
-
-            // Obtener email del cliente si está disponible
-            const clienteEmail = extraerEmail(storage.cliente.contacto) || '';
-            
-            // Configurar campos del modal
-            document.getElementById('emailDestinatario').value = clienteEmail;
-            document.getElementById('emailAsunto').value = generarAsuntoCorreo();
-            document.getElementById('emailMensaje').value = '';
-            
-            // Generar vista previa
-            actualizarVistaPreviaCorreo();
-            
-            // Mostrar modal
-            document.getElementById('emailModal').classList.add('show');
-        }
-
-        // Función para cerrar modal
-        function cerrarModalEmail() {
-            document.getElementById('emailModal').classList.remove('show');
-        }
-
-        // Extraer email de un texto que puede contener email y teléfono
-        function extraerEmail(texto) {
-            if (!texto) return '';
-            
-            // Buscar patrones de email
-            const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
-            const matches = texto.match(emailRegex);
-            
-            return matches ? matches[0] : '';
-        }
-
-        // Generar asunto automático para el correo
-        function generarAsuntoCorreo() {
-            const numeroPresupuesto = storage.ultimoNumeroPresupuesto;
-            const nombreCliente = storage.cliente.nombre || 'Cliente';
-            const nombreEmpresa = storage.cliente.empresa || '';
-            
-            let asunto = `Presupuesto Nº ${numeroPresupuesto} - ${storage.empresa.nombre}`;
-            
-            if (nombreEmpresa) {
-                asunto += ` para ${nombreEmpresa}`;
-            } else if (nombreCliente) {
-                asunto += ` para ${nombreCliente}`;
-            }
-            
-            return asunto;
-        }
-
-        // Generar cuerpo del correo en texto plano
-        function generarCuerpoCorreo(mensajeAdicional = '') {
-            const fecha = new Date().toLocaleDateString('es-CL', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-            
-            const subtotal = storage.items.reduce((sum, item) => sum + (item.cantidad * item.valor), 0);
-            const iva = subtotal * 0.19;
-            const total = subtotal + iva;
-
-            let cuerpo = `PRESUPUESTO Nº ${storage.ultimoNumeroPresupuesto}\n`;
-            cuerpo += `========================================\n\n`;
-            
-            // Información de la empresa
-            cuerpo += `DE: ${storage.empresa.nombre}\n`;
-            if (storage.empresa.rut) cuerpo += `RUT: ${storage.empresa.rut}\n`;
-            if (storage.empresa.direccion) cuerpo += `Dirección: ${storage.empresa.direccion}\n`;
-            if (storage.empresa.contacto) cuerpo += `Contacto: ${storage.empresa.contacto}\n\n`;
-            
-            // Información del cliente
-            cuerpo += `PARA: ${storage.cliente.nombre || 'No especificado'}\n`;
-            if (storage.cliente.empresa) cuerpo += `Empresa: ${storage.cliente.empresa}\n`;
-            if (storage.cliente.direccion) cuerpo += `Dirección: ${storage.cliente.direccion}\n`;
-            if (storage.cliente.contacto) cuerpo += `Contacto: ${storage.cliente.contacto}\n\n`;
-            
-            cuerpo += `Fecha: ${fecha}\n`;
-            cuerpo += `Válido por: 30 días\n\n`;
-            cuerpo += `========================================\n\n`;
-            
-            // Items del presupuesto
-            cuerpo += `DETALLE DEL PRESUPUESTO:\n\n`;
-            cuerpo += `Descripción\t\tCant.\tValor Unit.\tTotal\n`;
-            cuerpo += `-----------\t\t----\t----------\t-----\n`;
-            
-            storage.items.forEach(item => {
-                const itemTotal = item.cantidad * item.valor;
-                const descripcion = item.descripcion.length > 20 ? 
-                    item.descripcion.substring(0, 17) + '...' : 
-                    item.descripcion.padEnd(20, ' ');
-                    
-                cuerpo += `${descripcion}\t${item.cantidad}\t$${item.valor.toLocaleString('es-CL')}\t$${itemTotal.toLocaleString('es-CL')}\n`;
-            });
-            
-            cuerpo += `\n========================================\n\n`;
-            
-            // Totales
-            cuerpo += `SUBTOTAL: $${subtotal.toLocaleString('es-CL')}\n`;
-            cuerpo += `IVA (19%): $${iva.toLocaleString('es-CL')}\n`;
-            cuerpo += `TOTAL: $${total.toLocaleString('es-CL')}\n\n`;
-            
-            cuerpo += `========================================\n\n`;
-            
-            // Mensaje adicional
-            if (mensajeAdicional) {
-                cuerpo += `Mensaje adicional:\n${mensajeAdicional}\n\n`;
-            }
-            
-            // Notas y condiciones
-            cuerpo += `CONDICIONES:\n`;
-            cuerpo += `- Este presupuesto es válido por 30 días a partir de la fecha indicada.\n`;
-            cuerpo += `- Los precios incluyen IVA (19%).\n`;
-            cuerpo += `- Formas de pago: Transferencia bancaria, efectivo.\n`;
-            cuerpo += `- Tiempo de entrega/acordar con el cliente.\n\n`;
-            
-            cuerpo += `Atentamente,\n`;
-            cuerpo += `${storage.empresa.nombre}\n\n`;
-            
-            cuerpo += `========================================\n`;
-            cuerpo += `Este presupuesto fue generado automáticamente con la aplicación de Presupuestos.\n`;
-            
-            return cuerpo;
-        }
-
-        // Generar cuerpo del correo en HTML
-        function generarCuerpoCorreoHTML(mensajeAdicional = '') {
-            const fecha = new Date().toLocaleDateString('es-CL', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-            
-            const subtotal = storage.items.reduce((sum, item) => sum + (item.cantidad * item.valor), 0);
-            const iva = subtotal * 0.19;
-            const total = subtotal + iva;
-
-            let html = `
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <meta charset="UTF-8">
-                    <style>
-                        body {
-                            font-family: Arial, sans-serif;
-                            line-height: 1.6;
-                            color: #333;
-                            max-width: 800px;
-                            margin: 0 auto;
-                            padding: 20px;
-                        }
-                        .header {
-                            background-color: #208090;
-                            color: white;
-                            padding: 20px;
-                            text-align: center;
-                            border-radius: 8px 8px 0 0;
-                        }
-                        .content {
-                            border: 1px solid #ddd;
-                            border-top: none;
-                            padding: 20px;
-                            border-radius: 0 0 8px 8px;
-                        }
-                        .section {
-                            margin-bottom: 25px;
-                            padding-bottom: 15px;
-                            border-bottom: 1px solid #eee;
-                        }
-                        .section-title {
-                            color: #208090;
-                            font-weight: bold;
-                            margin-bottom: 10px;
-                            font-size: 16px;
-                        }
-                        table {
-                            width: 100%;
-                            border-collapse: collapse;
-                            margin: 15px 0;
-                        }
-                        th {
-                            background-color: #f0f0f0;
-                            padding: 10px;
-                            text-align: left;
-                            border: 1px solid #ddd;
-                        }
-                        td {
-                            padding: 10px;
-                            border: 1px solid #ddd;
-                        }
-                        .totals {
-                            background-color: #f9f9f9;
-                            padding: 15px;
-                            border-radius: 5px;
-                            margin: 20px 0;
-                        }
-                        .total-row {
-                            display: flex;
-                            justify-content: space-between;
-                            margin-bottom: 8px;
-                        }
-                        .total-row:last-child {
-                            font-weight: bold;
-                            font-size: 18px;
-                            border-top: 2px solid #208090;
-                            padding-top: 10px;
-                            margin-top: 10px;
-                        }
-                        .footer {
-                            margin-top: 30px;
-                            padding-top: 20px;
-                            border-top: 1px solid #ddd;
-                            color: #666;
-                            font-size: 12px;
-                        }
-                        .message-box {
-                            background-color: #f0f7ff;
-                            padding: 15px;
-                            border-left: 4px solid #208090;
-                            margin: 20px 0;
-                            border-radius: 4px;
-                        }
-                        .empresa-nombre {
-                            font-weight: bold;
-                        }
-                        .empresa-servi {
-                            font-weight: 900;
-                        }
-                        .empresa-agro {
-                            color: #e74c3c;
-                            font-weight: bold;
-                        }
-                        .empresa-moto {
-                            color: #e74c3c;
-                            font-weight: bold;
-                        }
-                    </style>
-                </head>
-                <body>
-                    <div class="header">
-                        <h1>PRESUPUESTO Nº ${storage.ultimoNumeroPresupuesto}</h1>
-                        <p><span class="empresa-servi">SERVI</span> <span class="empresa-${storage.razonSocialActual === 'serviagro' ? 'agro' : 'moto'}">${storage.razonSocialActual === 'serviagro' ? 'AGRO' : 'MOTO MOLINA'}</span></p>
-                    </div>
-                    
-                    <div class="content">
-                        <div class="section">
-                            <div class="section-title">Información de la Empresa</div>
-                            <p><strong><span class="empresa-servi">SERVI</span> <span class="empresa-${storage.razonSocialActual === 'serviagro' ? 'agro' : 'moto'}">${storage.razonSocialActual === 'serviagro' ? 'AGRO' : 'MOTO MOLINA'}</span></strong></p>
-                            ${storage.empresa.rut ? `<p><strong>RUT:</strong> ${storage.empresa.rut}</p>` : ''}
-                            ${storage.empresa.direccion ? `<p><strong>Dirección:</strong> ${storage.empresa.direccion}</p>` : ''}
-                            ${storage.empresa.contacto ? `<p><strong>Contacto:</strong> ${storage.empresa.contacto}</p>` : ''}
-                        </div>
-                        
-                        <div class="section">
-                            <div class="section-title">Información del Cliente</div>
-                            <p><strong>${storage.cliente.nombre || 'No especificado'}</strong></p>
-                            ${storage.cliente.empresa ? `<p><strong>Empresa:</strong> ${storage.cliente.empresa}</p>` : ''}
-                            ${storage.cliente.direccion ? `<p><strong>Dirección:</strong> ${storage.cliente.direccion}</p>` : ''}
-                            ${storage.cliente.contacto ? `<p><strong>Contacto:</strong> ${storage.cliente.contacto}</p>` : ''}
-                        </div>
-                        
-                        <div class="section">
-                            <div class="section-title">Detalles del Presupuesto</div>
-                            <p><strong>Fecha:</strong> ${fecha}</p>
-                            <p><strong>Válido por:</strong> 30 días</p>
-                        </div>
-                        
-                        <div class="section">
-                            <div class="section-title">Items del Presupuesto</div>
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Descripción</th>
-                                        <th>Cantidad</th>
-                                        <th>Valor Unitario</th>
-                                        <th>Total</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
+        // ---------- LOGO DINÁMICO ----------
+        function actualizarLogo(razon) {
+            const svg = `
+                <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="60" height="60" rx="12" fill="${razon === 'serviagro' ? '#1a5276' : '#6c3483'}"/>
+                    <text x="30" y="36" font-family="Inter, sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="white">S</text>
+                    <text x="30" y="52" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" fill="#f1c40f">${razon === 'serviagro' ? 'AGRO' : 'MOTO'}</text>
+                </svg>
             `;
-
-            // Agregar items
-            storage.items.forEach(item => {
-                const itemTotal = item.cantidad * item.valor;
-                html += `
-                    <tr>
-                        <td>${item.descripcion}</td>
-                        <td>${item.cantidad}</td>
-                        <td>$${item.valor.toLocaleString('es-CL')}</td>
-                        <td>$${itemTotal.toLocaleString('es-CL')}</td>
-                    </tr>
-                `;
-            });
-
-            html += `
-                                </tbody>
-                            </table>
-                        </div>
-                        
-                        <div class="totals">
-                            <div class="total-row">
-                                <span>Subtotal:</span>
-                                <span>$${subtotal.toLocaleString('es-CL')}</span>
-                            </div>
-                            <div class="total-row">
-                                <span>IVA (19%):</span>
-                                <span>$${iva.toLocaleString('es-CL')}</span>
-                            </div>
-                            <div class="total-row">
-                                <span>TOTAL:</span>
-                                <span>$${total.toLocaleString('es-CL')}</span>
-                            </div>
-                        </div>
-                        
-            `;
-
-            // Agregar mensaje adicional si existe
-            if (mensajeAdicional) {
-                html += `
-                        <div class="message-box">
-                            <div class="section-title">Mensaje Adicional</div>
-                            <p>${mensajeAdicional.replace(/\n/g, '<br>')}</p>
-                        </div>
-                `;
-            }
-
-            html += `
-                        <div class="section">
-                            <div class="section-title">Condiciones</div>
-                            <ul>
-                                <li>Este presupuesto es válido por 30 días a partir de la fecha indicada.</li>
-                                <li>Los precios incluyen IVA (19%).</li>
-                                <li>Formas de pago: Transferencia bancaria, efectivo.</li>
-                                <li>Tiempo de entrega/acordar con el cliente.</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="footer">
-                            <p>Atentamente,<br>
-                            <strong><span class="empresa-servi">SERVI</span> <span class="empresa-${storage.razonSocialActual === 'serviagro' ? 'agro' : 'moto'}">${storage.razonSocialActual === 'serviagro' ? 'AGRO' : 'MOTO MOLINA'}</span></strong></p>
-                            <p><em>Este presupuesto fue generado automáticamente con la aplicación de Presupuestos.</em></p>
-                        </div>
-                    </div>
-                </body>
-                </html>
-            `;
-
-            return html;
+            dom.logoEmpresa.innerHTML = svg;
         }
 
-        // Actualizar vista previa del correo
-        function actualizarVistaPreviaCorreo() {
-            const mensajeAdicional = document.getElementById('emailMensaje').value;
-            const cuerpoCorreo = generarCuerpoCorreo(mensajeAdicional);
-            document.getElementById('emailPreview').textContent = cuerpoCorreo;
-        }
-
-        // Enviar correo usando mailto
-        function enviarCorreo() {
-            const destinatario = document.getElementById('emailDestinatario').value.trim();
-            const asunto = document.getElementById('emailAsunto').value.trim();
-            const mensajeAdicional = document.getElementById('emailMensaje').value.trim();
-            
-            if (!destinatario) {
-                alert('Por favor ingresa el correo del destinatario');
-                return;
-            }
-            
-            if (!asunto) {
-                alert('Por favor ingresa el asunto del correo');
-                return;
-            }
-            
-            // Generar cuerpo del correo en texto plano y HTML
-            const cuerpoTexto = generarCuerpoCorreo(mensajeAdicional);
-            const cuerpoHTML = generarCuerpoCorreoHTML(mensajeAdicional);
-            
-            // Codificar para URL
-            const asuntoCodificado = encodeURIComponent(asunto);
-            const cuerpoCodificado = encodeURIComponent(cuerpoTexto);
-            const cuerpoHTMLCodificado = encodeURIComponent(cuerpoHTML);
-            
-            // Crear enlace mailto con texto plano y HTML
-            const mailtoLink = `mailto:${destinatario}?subject=${asuntoCodificado}&body=${cuerpoCodificado}`;
-            
-            // Intentar abrir el cliente de correo
-            window.location.href = mailtoLink;
-            
-            // Cerrar modal
-            cerrarModalEmail();
-            
-            // Mostrar mensaje de éxito
-            mostrarMensajeExito('✓ Correo listo para enviar. Se abrirá tu cliente de correo.');
-            
-            // Incrementar número de presupuesto después de enviar
-            storage.ultimoNumeroPresupuesto++;
-            guardarDatos();
-            actualizarPreview();
-        }
-
-        // Event listener para actualizar vista previa cuando cambia el mensaje
-        document.getElementById('emailMensaje').addEventListener('input', actualizarVistaPreviaCorreo);
-
-        // ========== FUNCIONALIDADES DE LA APLICACIÓN ==========
-
-        // Función para cambiar razón social
-        function cambiarRazonSocial(razon) {
-            // Actualizar botones
-            document.querySelectorAll('.business-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            
-            if (razon === 'serviagro') {
-                document.querySelector('.business-btn:nth-child(1)').classList.add('active');
-                document.getElementById('currentBusiness').innerHTML = '<span class="business-name-servi">SERVI</span> <span class="business-name-agro">AGRO</span>';
-                storage.empresa = razonesSociales.serviagro;
-            } else {
-                document.querySelector('.business-btn:nth-child(2)').classList.add('active');
-                document.getElementById('currentBusiness').innerHTML = '<span class="business-name-servi">SERVI</span> <span class="business-name-moto">MOTO MOLINA</span>';
-                storage.empresa = razonesSociales.servimoto;
-            }
-
-            // Actualizar datos
-            storage.razonSocialActual = razon;
-            
-            // Actualizar campos del formulario
-            actualizarCamposEmpresa();
-            guardarDatos();
-            actualizarPreview();
-            
-            mostrarMensajeExito(`✓ Cambiado a ${razonesSociales[razon].nombre}`);
-        }
-
-        // Actualizar campos del formulario con datos de la empresa
-        function actualizarCamposEmpresa() {
-            document.getElementById('empresaNombre').value = storage.empresa.nombre;
-            document.getElementById('empresaRut').value = storage.empresa.rut;
-            document.getElementById('empresaDireccion').value = storage.empresa.direccion;
-            document.getElementById('empresaContacto').value = storage.empresa.contacto;
-        }
-
-        // Cargar datos del localStorage
-        function cargarDatos() {
-            const datos = localStorage.getItem('presupuestoData');
-            if (datos) {
-                const guardados = JSON.parse(datos);
-                Object.assign(storage, guardados);
-                actualizarUI();
-                mostrarItemsRecientes();
-            }
-        }
-
-        // Guardar datos
+        // ---------- CARGA / GUARDADO ----------
         function guardarDatos() {
-            localStorage.setItem('presupuestoData', JSON.stringify(storage));
-            
-            // Si estamos online, podríamos sincronizar con un servidor aquí
-            if (isOnline) {
-                // Opcional: sincronizar con backend
-                console.log('Datos guardados localmente, listos para sincronización online');
-            }
+            try {
+                localStorage.setItem('presupuestoData', JSON.stringify(storage));
+            } catch (e) { /* ignora */ }
         }
 
-        // Actualizar UI con datos cargados
-        function actualizarUI() {
-            // Actualizar botón activo
-            document.querySelectorAll('.business-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            if (storage.razonSocialActual === 'serviagro') {
-                document.querySelector('.business-btn:nth-child(1)').classList.add('active');
-                document.getElementById('currentBusiness').innerHTML = '<span class="business-name-servi">SERVI</span> <span class="business-name-agro">AGRO</span>';
-            } else {
-                document.querySelector('.business-btn:nth-child(2)').classList.add('active');
-                document.getElementById('currentBusiness').innerHTML = '<span class="business-name-servi">SERVI</span> <span class="business-name-moto">MOTO MOLINA</span>';
+        function cargarDatos() {
+            try {
+                const raw = localStorage.getItem('presupuestoData');
+                if (raw) {
+                    const guardado = JSON.parse(raw);
+                    // Fusión con valores por defecto
+                    storage = {
+                        ...DEFAULT_STATE,
+                        ...guardado,
+                        empresa: { ...DEFAULT_STATE.empresa, ...(guardado.empresa || {}) },
+                        cliente: { ...DEFAULT_STATE.cliente, ...(guardado.cliente || {}) }
+                    };
+                    // Asegurar que la razón social existe
+                    if (!RAZONES_SOCIALES[storage.razonSocialActual]) {
+                        storage.razonSocialActual = 'serviagro';
+                        storage.empresa = { ...RAZONES_SOCIALES.serviagro };
+                    }
+                } else {
+                    storage = { ...DEFAULT_STATE };
+                }
+            } catch (e) {
+                storage = { ...DEFAULT_STATE };
             }
+            actualizarUI();
+            mostrarItemsRecientes();
+            actualizarLogo(storage.razonSocialActual);
+        }
 
-            // Actualizar campos
-            actualizarCamposEmpresa();
-            
-            document.getElementById('clienteNombre').value = storage.cliente.nombre || '';
-            document.getElementById('clienteEmpresa').value = storage.cliente.empresa || '';
-            document.getElementById('clienteDireccion').value = storage.cliente.direccion || '';
-            document.getElementById('clienteContacto').value = storage.cliente.contacto || '';
+        // ---------- UI ----------
+        function actualizarUI() {
+            const razon = storage.razonSocialActual;
+            // Botones
+            document.querySelectorAll('.business-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.razon === razon);
+            });
+            // Badge
+            dom.currentBusiness.innerHTML = RAZONES_SOCIALES[razon].nombreFormateado;
+            // Campos empresa
+            dom.empresaNombre.value = storage.empresa.nombre || '';
+            dom.empresaRut.value = storage.empresa.rut || '';
+            dom.empresaDireccion.value = storage.empresa.direccion || '';
+            dom.empresaContacto.value = storage.empresa.contacto || '';
+            // Cliente
+            dom.clienteNombre.value = storage.cliente.nombre || '';
+            dom.clienteEmpresa.value = storage.cliente.empresa || '';
+            dom.clienteDireccion.value = storage.cliente.direccion || '';
+            dom.clienteContacto.value = storage.cliente.contacto || '';
             actualizarPreview();
         }
 
-        // Configurar event listeners
-        document.addEventListener('DOMContentLoaded', () => {
-            cargarDatos();
-            
-            // Permitir edición manual de campos de empresa
-            document.getElementById('empresaNombre').addEventListener('change', (e) => {
-                storage.empresa.nombre = e.target.value;
-                guardarDatos();
-                actualizarPreview();
-            });
-            document.getElementById('empresaRut').addEventListener('change', (e) => {
-                storage.empresa.rut = e.target.value;
-                guardarDatos();
-                actualizarPreview();
-            });
-            document.getElementById('empresaDireccion').addEventListener('change', (e) => {
-                storage.empresa.direccion = e.target.value;
-                guardarDatos();
-                actualizarPreview();
-            });
-            document.getElementById('empresaContacto').addEventListener('change', (e) => {
-                storage.empresa.contacto = e.target.value;
-                guardarDatos();
-            });
-            
-            // Datos de cliente
-            document.getElementById('clienteNombre').addEventListener('change', (e) => {
-                storage.cliente.nombre = e.target.value;
-                guardarDatos();
-                actualizarPreview();
-            });
-            document.getElementById('clienteEmpresa').addEventListener('change', (e) => {
-                storage.cliente.empresa = e.target.value;
-                guardarDatos();
-                actualizarPreview();
-            });
-            document.getElementById('clienteDireccion').addEventListener('change', (e) => {
-                storage.cliente.direccion = e.target.value;
-                guardarDatos();
-                actualizarPreview();
-            });
-            document.getElementById('clienteContacto').addEventListener('change', (e) => {
-                storage.cliente.contacto = e.target.value;
-                guardarDatos();
-            });
-        });
+        // ---------- CAMBIAR RAZÓN SOCIAL ----------
+        function cambiarRazonSocial(razon) {
+            if (razon === storage.razonSocialActual) return;
+            storage.razonSocialActual = razon;
+            storage.empresa = { ...RAZONES_SOCIALES[razon] };
+            actualizarUI();
+            actualizarLogo(razon);
+            guardarDatos();
+            mostrarMensaje(`✓ Cambiado a ${RAZONES_SOCIALES[razon].nombre}`);
+        }
 
+        // ---------- ITEMS ----------
         function agregarItem() {
-            const desc = document.getElementById('itemDescripcion').value.trim();
-            const cant = parseInt(document.getElementById('itemCantidad').value) || 1;
-            const val = parseFloat(document.getElementById('itemValor').value) || 0;
+            const desc = dom.itemDescripcion.value.trim();
+            const cant = parseInt(dom.itemCantidad.value) || 1;
+            const val = parseFloat(dom.itemValor.value) || 0;
 
-            if (!desc) {
-                alert('Por favor ingresa una descripción del item');
-                return;
-            }
+            if (!desc) { mostrarMensaje('❌ Ingresa una descripción', 'error'); return; }
+            if (val <= 0) { mostrarMensaje('❌ El valor debe ser mayor a 0', 'error'); return; }
 
-            const item = { 
-                id: Date.now(), 
-                descripcion: desc, 
-                cantidad: cant, 
-                valor: val 
+            const item = {
+                id: Date.now(),
+                descripcion: desc,
+                cantidad: cant,
+                valor: val
             };
             storage.items.push(item);
-            
-            // Agregar a recientes
-            storage.itemsRecientes.unshift({ 
-                descripcion: desc, 
-                valor: val 
-            });
-            
-            // Mantener solo los últimos 5 items
-            if (storage.itemsRecientes.length > 5) {
-                storage.itemsRecientes.pop();
-            }
+            // Recientes
+            storage.itemsRecientes.unshift({ descripcion: desc, valor: val });
+            if (storage.itemsRecientes.length > 5) storage.itemsRecientes.pop();
 
+            dom.itemDescripcion.value = '';
+            dom.itemCantidad.value = '1';
+            dom.itemValor.value = '';
             guardarDatos();
-            limpiarInputsItems();
             actualizarPreview();
             mostrarItemsRecientes();
-            mostrarMensajeExito('✓ Item agregado correctamente');
-        }
-
-        function limpiarInputsItems() {
-            document.getElementById('itemDescripcion').value = '';
-            document.getElementById('itemCantidad').value = '1';
-            document.getElementById('itemValor').value = '';
-        }
-
-        function mostrarItemsRecientes() {
-            if (storage.itemsRecientes.length === 0) {
-                document.getElementById('recentItems').style.display = 'none';
-                return;
-            }
-            document.getElementById('recentItems').style.display = 'block';
-            const html = storage.itemsRecientes.map((item, i) => 
-                `<div class="recent-item" onclick="usarItemReciente(${i})">
-                    ${item.descripcion} - $${item.valor.toLocaleString('es-CL')}
-                </div>`
-            ).join('');
-            document.getElementById('recentItemsList').innerHTML = html;
-        }
-
-        function usarItemReciente(index) {
-            const item = storage.itemsRecientes[index];
-            document.getElementById('itemDescripcion').value = item.descripcion;
-            document.getElementById('itemValor').value = item.valor;
-            document.getElementById('itemCantidad').value = '1';
+            mostrarMensaje('✓ Item agregado');
         }
 
         function removerItem(id) {
             storage.items = storage.items.filter(item => item.id !== id);
             guardarDatos();
             actualizarPreview();
-            mostrarMensajeExito('✓ Item removido');
+            mostrarMensaje('✓ Item eliminado');
         }
 
         function limpiarFormulario() {
-            if (!confirm('¿Seguro que quieres limpiar todos los datos del presupuesto?')) return;
-            
+            if (!confirm('¿Limpiar todo el presupuesto?')) return;
             storage.items = [];
             storage.ultimoNumeroPresupuesto++;
-            storage.cliente = { 
-                nombre: '', 
-                empresa: '', 
-                direccion: '',
-                contacto: '' 
-            };
-            
-            document.getElementById('clienteNombre').value = '';
-            document.getElementById('clienteEmpresa').value = '';
-            document.getElementById('clienteDireccion').value = '';
-            document.getElementById('clienteContacto').value = '';
-            limpiarInputsItems();
-            
+            storage.cliente = { nombre: '', empresa: '', direccion: '', contacto: '' };
+            dom.clienteNombre.value = '';
+            dom.clienteEmpresa.value = '';
+            dom.clienteDireccion.value = '';
+            dom.clienteContacto.value = '';
             guardarDatos();
             actualizarPreview();
-            mostrarMensajeExito('✓ Presupuesto nuevo iniciado');
+            mostrarMensaje('✓ Presupuesto reiniciado');
         }
 
-        function actualizarPreview() {
-            const preview = document.getElementById('budgetPreview');
-            
-            if (storage.items.length === 0) {
-                preview.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-state-icon">📝</div>
-                        <p>Completa los datos para generar el presupuesto</p>
-                    </div>
-                `;
+        function mostrarItemsRecientes() {
+            if (!storage.itemsRecientes.length) {
+                dom.recentItems.style.display = 'none';
                 return;
             }
-
-            const numeroPresupuesto = storage.ultimoNumeroPresupuesto;
-            const fecha = new Date().toLocaleDateString('es-CL', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-            
-            const subtotal = storage.items.reduce((sum, item) => sum + (item.cantidad * item.valor), 0);
-            const iva = subtotal * 0.19;
-            const total = subtotal + iva;
-
-            let html = `
-                <div class="budget-preview" id="pdfContent">
-                    <div class="budget-header">
-                        <div>
-                            <div class="budget-company">${storage.empresa.nombreFormateado}</div>
-                            <div style="font-size: 12px; color: var(--color-text-secondary);">
-                                ${storage.empresa.rut ? `RUT: ${storage.empresa.rut}` : ''}
-                                ${storage.empresa.direccion ? `<br>${storage.empresa.direccion}` : ''}
-                                ${storage.empresa.contacto ? `<br>${storage.empresa.contacto}` : ''}
-                            </div>
-                        </div>
-                        <div class="budget-number">Presupuesto Nº ${numeroPresupuesto}</div>
-                    </div>
-
-                    <div class="budget-details">
-                        <div class="detail-item">
-                            <div class="detail-label">Para:</div>
-                            <div class="detail-value">${storage.cliente.nombre || 'No especificado'}</div>
-                            ${storage.cliente.empresa ? `<div style="font-size: 12px;">${storage.cliente.empresa}</div>` : ''}
-                            ${storage.cliente.direccion ? `<div style="font-size: 12px;">${storage.cliente.direccion}</div>` : ''}
-                            ${storage.cliente.contacto ? `<div style="font-size: 12px;">${storage.cliente.contacto}</div>` : ''}
-                        </div>
-                        <div class="detail-item">
-                            <div class="detail-label">Fecha:</div>
-                            <div class="detail-value">${fecha}</div>
-                            <div class="detail-label" style="margin-top: 10px;">Válido por:</div>
-                            <div class="detail-value">30 días</div>
-                        </div>
-                    </div>
-
-                    <div class="budget-items">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Descripción</th>
-                                    <th>Cantidad</th>
-                                    <th>Valor Unit.</th>
-                                    <th>Total</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-            `;
-
-            storage.items.forEach(item => {
-                const itemTotal = item.cantidad * item.valor;
-                html += `
-                    <tr>
-                        <td>${item.descripcion}</td>
-                        <td>${item.cantidad}</td>
-                        <td>$${item.valor.toLocaleString('es-CL')}</td>
-                        <td>$${itemTotal.toLocaleString('es-CL')}</td>
-                        <td><button class="btn-remove" onclick="removerItem(${item.id})">×</button></td>
-                    </tr>
-                `;
-            });
-
-            html += `
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="budget-totals">
-                        <div class="total-row">
-                            <span class="total-label">Subtotal:</span>
-                            <span>$${subtotal.toLocaleString('es-CL')}</span>
-                        </div>
-                        <div class="total-row">
-                            <span class="total-label">IVA (19%):</span>
-                            <span>$${iva.toLocaleString('es-CL')}</span>
-                        </div>
-                        <div class="total-row" style="font-size: 18px; gap: 20px;">
-                            <span class="total-label">TOTAL:</span>
-                            <span>$${total.toLocaleString('es-CL')}</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            preview.innerHTML = html;
-            
-            // También actualizar el contenido imprimible
-            actualizarContenidoImprimible();
+            dom.recentItems.style.display = 'block';
+            dom.recentItemsList.innerHTML = storage.itemsRecientes.map((item, i) =>
+                `<div class="recent-item" onclick="usarItemReciente(${i})">
+                    ${item.descripcion} · ${formatearMoneda(item.valor)}
+                </div>`
+            ).join('');
         }
 
-        function actualizarContenidoImprimible() {
-            if (storage.items.length === 0) return;
-            
-            const numeroPresupuesto = storage.ultimoNumeroPresupuesto;
-            const fecha = new Date().toLocaleDateString('es-CL', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-            
-            const subtotal = storage.items.reduce((sum, item) => sum + (item.cantidad * item.valor), 0);
+        function usarItemReciente(index) {
+            const item = storage.itemsRecientes[index];
+            dom.itemDescripcion.value = item.descripcion;
+            dom.itemValor.value = item.valor;
+            dom.itemCantidad.value = '1';
+        }
+
+        // ---------- VISTA PREVIA ----------
+        function generarHTMLPreview(paraImpresion = false) {
+            if (!storage.items.length) return '<div class="empty-state"><div class="empty-state-icon">📄</div><p>Agrega items para ver el presupuesto</p></div>';
+
+            const num = storage.ultimoNumeroPresupuesto;
+            const fecha = new Date().toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' });
+            const subtotal = storage.items.reduce((sum, i) => sum + i.cantidad * i.valor, 0);
             const iva = subtotal * 0.19;
             const total = subtotal + iva;
 
@@ -1098,443 +438,372 @@
                     <div class="budget-header">
                         <div>
                             <div class="budget-company">${storage.empresa.nombreFormateado}</div>
-                            <div style="font-size: 12px; color: var(--color-text-secondary);">
-                                ${storage.empresa.rut ? `RUT: ${storage.empresa.rut}` : ''}
-                                ${storage.empresa.direccion ? `<br>${storage.empresa.direccion}` : ''}
-                                ${storage.empresa.contacto ? `<br>${storage.empresa.contacto}` : ''}
+                            <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">
+                                ${storage.empresa.rut ? 'RUT: '+storage.empresa.rut : ''}
+                                ${storage.empresa.direccion ? '<br>'+storage.empresa.direccion : ''}
+                                ${storage.empresa.contacto ? '<br>'+storage.empresa.contacto : ''}
                             </div>
                         </div>
-                        <div class="budget-number">Presupuesto Nº ${numeroPresupuesto}</div>
+                        <div class="budget-number">Nº ${num}</div>
                     </div>
-
                     <div class="budget-details">
                         <div class="detail-item">
-                            <div class="detail-label">Para:</div>
+                            <div class="detail-label">Cliente</div>
                             <div class="detail-value">${storage.cliente.nombre || 'No especificado'}</div>
-                            ${storage.cliente.empresa ? `<div style="font-size: 12px;">${storage.cliente.empresa}</div>` : ''}
-                            ${storage.cliente.direccion ? `<div style="font-size: 12px;">${storage.cliente.direccion}</div>` : ''}
-                            ${storage.cliente.contacto ? `<div style="font-size: 12px;">${storage.cliente.contacto}</div>` : ''}
+                            ${storage.cliente.empresa ? `<div style="font-size:12px;">${storage.cliente.empresa}</div>` : ''}
+                            ${storage.cliente.direccion ? `<div style="font-size:12px;">${storage.cliente.direccion}</div>` : ''}
+                            ${storage.cliente.contacto ? `<div style="font-size:12px;">${storage.cliente.contacto}</div>` : ''}
                         </div>
                         <div class="detail-item">
-                            <div class="detail-label">Fecha:</div>
+                            <div class="detail-label">Fecha</div>
                             <div class="detail-value">${fecha}</div>
-                            <div class="detail-label" style="margin-top: 10px;">Válido por:</div>
+                            <div class="detail-label" style="margin-top:8px;">Válido por</div>
                             <div class="detail-value">30 días</div>
                         </div>
                     </div>
-
-                    <div class="budget-items">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Descripción</th>
-                                    <th>Cantidad</th>
-                                    <th>Valor Unit.</th>
-                                    <th>Total</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                    <table class="table">
+                        <thead><tr><th>Descripción</th><th>Cant.</th><th>Valor unit.</th><th>Total</th>${paraImpresion ? '' : '<th></th>'}</tr></thead>
+                        <tbody>
             `;
-
             storage.items.forEach(item => {
-                const itemTotal = item.cantidad * item.valor;
+                const totalItem = item.cantidad * item.valor;
                 html += `
                     <tr>
                         <td>${item.descripcion}</td>
                         <td>${item.cantidad}</td>
-                        <td>$${item.valor.toLocaleString('es-CL')}</td>
-                        <td>$${itemTotal.toLocaleString('es-CL')}</td>
+                        <td>${formatearMoneda(item.valor)}</td>
+                        <td>${formatearMoneda(totalItem)}</td>
+                        ${paraImpresion ? '' : `<td><button class="btn-remove" onclick="removerItem(${item.id})">×</button></td>`}
                     </tr>
                 `;
             });
-
             html += `
-                            </tbody>
-                        </table>
-                    </div>
-
+                        </tbody>
+                    </table>
                     <div class="budget-totals">
-                        <div class="total-row">
-                            <span class="total-label">Subtotal:</span>
-                            <span>$${subtotal.toLocaleString('es-CL')}</span>
-                        </div>
-                        <div class="total-row">
-                            <span class="total-label">IVA (19%):</span>
-                            <span>$${iva.toLocaleString('es-CL')}</span>
-                        </div>
-                        <div class="total-row" style="font-size: 18px; gap: 20px;">
-                            <span class="total-label">TOTAL:</span>
-                            <span>$${total.toLocaleString('es-CL')}</span>
-                        </div>
+                        <div class="total-row"><span class="total-label">Subtotal</span><span>${formatearMoneda(subtotal)}</span></div>
+                        <div class="total-row"><span class="total-label">IVA (19%)</span><span>${formatearMoneda(iva)}</span></div>
+                        <div class="total-row"><span class="total-label">TOTAL</span><span>${formatearMoneda(total)}</span></div>
                     </div>
                 </div>
             `;
-
-            document.getElementById('printableBudget').innerHTML = html;
+            return html;
         }
 
-        function mostrarMensajeExito(mensaje) {
-            const el = document.getElementById('successMessage');
-            el.textContent = mensaje;
-            el.style.display = 'block';
-            setTimeout(() => {
-                el.style.display = 'none';
-            }, 2000);
+        function actualizarPreview() {
+            dom.budgetPreview.innerHTML = generarHTMLPreview(false);
+            dom.printableBudget.innerHTML = generarHTMLPreview(true);
         }
 
-        // Función para escribir texto con estilos en PDF
-        function escribirTextoConEstilosPDF(doc, texto, x, y) {
-            if (texto === "SERVI AGRO" || texto === "SERVI MOTO MOLINA") {
-                const partes = texto.split(' ');
-                const servi = partes[0]; // "SERVI"
-                const resto = partes.slice(1).join(' '); // "AGRO" o "MOTO MOLINA"
-                
-                // Escribir "SERVI" en negrita
-                doc.setFont('helvetica', 'bold');
-                doc.text(servi, x, y);
-                
-                // Calcular ancho de "SERVI"
-                const anchoServi = doc.getTextWidth(servi);
-                
-                // Escribir el resto en rojo
-                doc.setTextColor(255, 0, 0); // Rojo
-                doc.setFont('helvetica', 'normal');
-                doc.text(resto, x + anchoServi + 2, y); // +2 para un pequeño espacio
-                
-                // Restaurar color
-                doc.setTextColor(0, 0, 0);
-                return;
-            }
-            
-            // Si no es uno de los nombres especiales, escribir normal
-            doc.text(texto, x, y);
-        }
-
+        // ---------- PDF ----------
         function generarPDF() {
-            if (storage.items.length === 0) {
-                alert('Agrega items al presupuesto antes de generar el PDF');
+            if (!storage.items.length) {
+                mostrarMensaje('❌ Agrega items primero', 'error');
                 return;
             }
 
             const doc = new jsPDF('p', 'mm', 'a4');
             const pageWidth = doc.internal.pageSize.getWidth();
-            const pageHeight = doc.internal.pageSize.getHeight();
-            const margin = 15;
-            
-            // Número de presupuesto y fecha
-            const fecha = new Date().toLocaleDateString('es-CL');
-            doc.setFontSize(20);
-            doc.text('PRESUPUESTO', pageWidth / 2, margin, { align: 'center' });
-            
-            doc.setFontSize(12);
-            doc.text(`Nº: ${storage.ultimoNumeroPresupuesto}`, pageWidth - margin, margin + 8, { align: 'right' });
-            doc.text(`Fecha: ${fecha}`, pageWidth - margin, margin + 14, { align: 'right' });
-            
-            let yPos = margin + 30;
-            
-            // Información de la empresa
-            doc.setFontSize(11);
+            const margin = 18;
+            let y = margin + 10;
+
+            // Título
             doc.setFont('helvetica', 'bold');
-            
-            // Usar función especial para escribir el nombre con estilos
-            escribirTextoConEstilosPDF(doc, storage.empresa.nombre, margin, yPos);
-            
+            doc.setFontSize(22);
+            doc.text('PRESUPUESTO', pageWidth / 2, y, { align: 'center' });
+            y += 10;
+
             doc.setFont('helvetica', 'normal');
-            yPos += 6;
-            
-            if (storage.empresa.rut) {
-                doc.text(`RUT: ${storage.empresa.rut}`, margin, yPos);
-                yPos += 5;
+            doc.setFontSize(11);
+            doc.text(`Nº ${storage.ultimoNumeroPresupuesto}`, pageWidth - margin, y, { align: 'right' });
+            const fecha = new Date().toLocaleDateString('es-CL');
+            doc.text(`Fecha: ${fecha}`, pageWidth - margin, y + 6, { align: 'right' });
+            y += 16;
+
+            // Empresa
+            doc.setFont('helvetica', 'bold');
+            const nomEmpresa = storage.empresa.nombre;
+            if (nomEmpresa.includes('SERVI')) {
+                escribirTextoConEstilosPDF(doc, nomEmpresa, margin, y);
+            } else {
+                doc.text(nomEmpresa, margin, y);
             }
-            if (storage.empresa.direccion) {
-                doc.text(`Dirección: ${storage.empresa.direccion}`, margin, yPos);
-                yPos += 5;
-            }
-            if (storage.empresa.contacto) {
-                doc.text(`Contacto: ${storage.empresa.contacto}`, margin, yPos);
-                yPos += 5;
-            }
-            
-            yPos += 10;
-            
-            // Información del cliente
+            y += 6;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            if (storage.empresa.rut) { doc.text(`RUT: ${storage.empresa.rut}`, margin, y);
+                y += 5; }
+            if (storage.empresa.direccion) { doc.text(`Dirección: ${storage.empresa.direccion}`, margin, y);
+                y += 5; }
+            if (storage.empresa.contacto) { doc.text(`Contacto: ${storage.empresa.contacto}`, margin, y);
+                y += 5; }
+            y += 6;
+
+            // Cliente
             if (storage.cliente.nombre || storage.cliente.empresa) {
                 doc.setFont('helvetica', 'bold');
-                doc.text('CLIENTE:', margin, yPos);
+                doc.setFontSize(11);
+                doc.text('CLIENTE:', margin, y);
+                y += 6;
                 doc.setFont('helvetica', 'normal');
-                yPos += 6;
-                
-                if (storage.cliente.nombre) {
-                    doc.text(`Nombre: ${storage.cliente.nombre}`, margin, yPos);
-                    yPos += 5;
-                }
-                if (storage.cliente.empresa) {
-                    doc.text(`Empresa: ${storage.cliente.empresa}`, margin, yPos);
-                    yPos += 5;
-                }
-                if (storage.cliente.direccion) {
-                    doc.text(`Dirección: ${storage.cliente.direccion}`, margin, yPos);
-                    yPos += 5;
-                }
-                if (storage.cliente.contacto) {
-                    doc.text(`Contacto: ${storage.cliente.contacto}`, margin, yPos);
-                    yPos += 5;
-                }
-                
-                yPos += 10;
+                doc.setFontSize(10);
+                if (storage.cliente.nombre) { doc.text(`Nombre: ${storage.cliente.nombre}`, margin, y);
+                    y += 5; }
+                if (storage.cliente.empresa) { doc.text(`Empresa: ${storage.cliente.empresa}`, margin, y);
+                    y += 5; }
+                if (storage.cliente.direccion) { doc.text(`Dirección: ${storage.cliente.direccion}`, margin, y);
+                    y += 5; }
+                if (storage.cliente.contacto) { doc.text(`Contacto: ${storage.cliente.contacto}`, margin, y);
+                    y += 5; }
+                y += 4;
             }
-            
-            // Tabla de items
-            const headers = [['Descripción', 'Cantidad', 'Valor Unit.', 'Total']];
+
+            // Tabla
+            const headers = [['Descripción', 'Cant.', 'Valor unit.', 'Total']];
             const data = storage.items.map(item => [
                 item.descripcion,
                 item.cantidad.toString(),
-                `$${item.valor.toLocaleString('es-CL')}`,
-                `$${(item.cantidad * item.valor).toLocaleString('es-CL')}`
+                formatearMoneda(item.valor),
+                formatearMoneda(item.cantidad * item.valor)
             ]);
-            
+
             doc.autoTable({
-                startY: yPos,
+                startY: y,
                 head: headers,
                 body: data,
                 margin: { left: margin, right: margin },
-                styles: { fontSize: 10 },
-                headStyles: { fillColor: [32, 128, 144] },
+                styles: { fontSize: 10, cellPadding: 4 },
+                headStyles: { fillColor: [26, 82, 118], textColor: [255, 255, 255], fontStyle: 'bold' },
                 columnStyles: {
                     0: { cellWidth: 80 },
-                    1: { cellWidth: 25, halign: 'right' },
+                    1: { cellWidth: 25, halign: 'center' },
                     2: { cellWidth: 35, halign: 'right' },
                     3: { cellWidth: 35, halign: 'right' }
+                },
+                didDrawPage: function(data) {
+                    // Pie de página
+                    doc.setFontSize(8);
+                    doc.setTextColor(150);
+                    doc.text('Generado con Presupuestos Profesional', pageWidth / 2, doc.internal.pageSize.getHeight() - 10, { align: 'center' });
+                    doc.setTextColor(0);
                 }
             });
-            
-            // Totales
+
             const finalY = doc.lastAutoTable.finalY + 10;
-            const subtotal = storage.items.reduce((sum, item) => sum + (item.cantidad * item.valor), 0);
+            const subtotal = storage.items.reduce((s, i) => s + i.cantidad * i.valor, 0);
             const iva = subtotal * 0.19;
             const total = subtotal + iva;
-            
+
+            doc.setFont('helvetica', 'normal');
             doc.setFontSize(11);
-            doc.text(`Subtotal: $${subtotal.toLocaleString('es-CL')}`, pageWidth - margin - 70, finalY, { align: 'right' });
-            doc.text(`IVA (19%): $${iva.toLocaleString('es-CL')}`, pageWidth - margin - 70, finalY + 6, { align: 'right' });
+            doc.text(`Subtotal: ${formatearMoneda(subtotal)}`, pageWidth - margin - 60, finalY, { align: 'right' });
+            doc.text(`IVA (19%): ${formatearMoneda(iva)}`, pageWidth - margin - 60, finalY + 6, { align: 'right' });
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(12);
-            doc.text(`TOTAL: $${total.toLocaleString('es-CL')}`, pageWidth - margin - 70, finalY + 14, { align: 'right' });
-            
-            // Guardar el PDF
+            doc.setFontSize(13);
+            doc.text(`TOTAL: ${formatearMoneda(total)}`, pageWidth - margin - 60, finalY + 14, { align: 'right' });
+
             doc.save(`Presupuesto_${storage.ultimoNumeroPresupuesto}_${fecha.replace(/\//g, '-')}.pdf`);
-            
-            mostrarMensajeExito('✓ PDF generado correctamente');
+            mostrarMensaje('✓ PDF generado');
+
+            // Incrementar número (solo si se generó con éxito)
+            storage.ultimoNumeroPresupuesto++;
+            guardarDatos();
+            actualizarPreview();
         }
 
+        // Función para escribir "SERVI" en negrita y el resto en rojo
+        function escribirTextoConEstilosPDF(doc, texto, x, y) {
+            const partes = texto.split(' ');
+            if (partes[0] === 'SERVI' && partes.length > 1) {
+                doc.setFont('helvetica', 'bold');
+                doc.text('SERVI', x, y);
+                const ancho = doc.getTextWidth('SERVI');
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(230, 126, 34); // color acento
+                const resto = partes.slice(1).join(' ');
+                doc.text(resto, x + ancho + 2, y);
+                doc.setTextColor(0); // restaurar
+            } else {
+                doc.text(texto, x, y);
+            }
+        }
+
+        // ---------- IMPRESIÓN ----------
         function imprimirPresupuesto() {
-            if (storage.items.length === 0) {
-                alert('Agrega items al presupuesto antes de imprimir');
+            if (!storage.items.length) {
+                mostrarMensaje('❌ Agrega items primero', 'error');
                 return;
             }
-            
-            // Asegurar que el contenido imprimible esté actualizado
-            actualizarContenidoImprimible();
-            
-            // Crear una ventana de impresión temporal
-            const printWindow = window.open('', '_blank');
-            printWindow.document.write(`
+            const win = window.open('', '_blank');
+            const contenido = `
                 <!DOCTYPE html>
-                <html lang="es">
-                <head>
-                    <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>Presupuesto Nº ${storage.ultimoNumeroPresupuesto} - ${storage.empresa.nombre}</title>
-                    <style>
-                        @page {
-                            size: A4;
-                            margin: 20mm;
-                        }
-                        
-                        body {
-                            font-family: Arial, sans-serif;
-                            margin: 0;
-                            padding: 0;
-                            font-size: 12pt;
-                            line-height: 1.4;
-                            color: #000;
-                        }
-                        
-                        .budget-preview {
-                            width: 100%;
-                            max-width: 210mm;
-                            margin: 0 auto;
-                            padding: 0;
-                        }
-                        
-                        .budget-header {
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: flex-start;
-                            margin-bottom: 25px;
-                            padding-bottom: 15px;
-                            border-bottom: 2px solid #000;
-                        }
-                        
-                        .budget-company {
-                            font-weight: bold;
-                            font-size: 16pt;
-                            color: #000;
-                        }
-                        
-                        .budget-company-servi {
-                            font-weight: 900 !important;
-                        }
-                        
-                        .budget-company-agro, .budget-company-moto {
-                            color: #e74c3c !important;
-                            font-weight: bold !important;
-                        }
-                        
-                        .budget-number {
-                            background: #208090;
-                            color: white;
-                            padding: 8px 12px;
-                            border-radius: 4px;
-                            font-weight: bold;
-                            font-size: 12pt;
-                        }
-                        
-                        .budget-details {
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            gap: 20px;
-                            margin-bottom: 30px;
-                        }
-                        
-                        .detail-item {
-                            font-size: 11pt;
-                        }
-                        
-                        .detail-label {
-                            color: #666;
-                            margin-bottom: 4px;
-                        }
-                        
-                        .detail-value {
-                            font-weight: bold;
-                            color: #000;
-                        }
-                        
-                        .table {
-                            width: 100%;
-                            border-collapse: collapse;
-                            margin: 25px 0;
-                            font-size: 11pt;
-                        }
-                        
-                        .table th {
-                            background: #208090;
-                            color: white;
-                            font-weight: bold;
-                            padding: 10px;
-                            text-align: left;
-                        }
-                        
-                        .table td {
-                            padding: 10px;
-                            border-bottom: 1px solid #ddd;
-                        }
-                        
-                        .table tbody tr:nth-child(even) {
-                            background-color: #f8f9fa;
-                        }
-                        
-                        .budget-totals {
-                            background: #f8f9fa;
-                            color: #000;
-                            padding: 20px;
-                            margin-top: 30px;
-                            border: 2px solid #208090;
-                            border-radius: 4px;
-                        }
-                        
-                        .total-row {
-                            display: flex;
-                            justify-content: space-between;
-                            margin-bottom: 8px;
-                            font-weight: bold;
-                        }
-                        
-                        .total-row:last-child {
-                            font-size: 14pt;
-                            margin-top: 12px;
-                            padding-top: 12px;
-                            border-top: 2px solid #208090;
-                        }
-                        
-                        .conditions {
-                            margin-top: 30px;
-                            padding-top: 20px;
-                            border-top: 1px solid #ddd;
-                            font-size: 10pt;
-                            color: #666;
-                        }
-                        
-                        /* Control de saltos de página */
-                        .budget-header, .budget-totals {
-                            page-break-inside: avoid;
-                        }
-                        
-                        .table {
-                            page-break-inside: auto;
-                        }
-                        
-                        .table tr {
-                            page-break-inside: avoid;
-                        }
-                        
-                        @media print {
-                            body {
-                                -webkit-print-color-adjust: exact;
-                                print-color-adjust: exact;
-                            }
-                        }
-                    </style>
+                <html>
+                <head><meta charset="UTF-8"><title>Presupuesto Nº ${storage.ultimoNumeroPresupuesto}</title>
+                <style>
+                    body { font-family: 'Inter', sans-serif; margin: 20px; }
+                    ${document.querySelector('style').innerHTML}
+                    .no-print { display: none; }
+                    .budget-preview { max-width: 210mm; margin:0 auto; }
+                    .budget-number { background: #000; }
+                    .table thead { background: #000; }
+                    .budget-totals { border-color: #000; }
+                </style>
                 </head>
                 <body>
-                    ${document.getElementById('printableBudget').innerHTML}
+                    ${dom.printableBudget.innerHTML}
                     <script>
-                        // Imprimir automáticamente cuando se carga la ventana
                         window.onload = function() {
                             setTimeout(function() {
                                 window.print();
-                                // Cerrar la ventana después de imprimir
-                                setTimeout(function() {
-                                    window.close();
-                                }, 500);
-                            }, 250);
+                                setTimeout(function() { window.close(); }, 500);
+                            }, 300);
                         };
                     <\/script>
                 </body>
                 </html>
-            `);
-            
-            printWindow.document.close();
-            
-            // Incrementar el número de presupuesto
+            `;
+            win.document.write(contenido);
+            win.document.close();
+            // Incrementar número al imprimir
             storage.ultimoNumeroPresupuesto++;
             guardarDatos();
             actualizarPreview();
-            
-            mostrarMensajeExito('✓ Presupuesto enviado a impresión');
+            mostrarMensaje('✓ Impresión enviada');
         }
 
-        // Cargar datos al iniciar
-        window.addEventListener('load', () => {
-            cargarDatos();
-            
-            // Inicializar PWA
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.ready.then(() => {
-                    console.log('Aplicación lista para funcionar offline');
-                });
+        // ---------- CORREO ----------
+        function compartirPorCorreo() {
+            if (!storage.items.length) {
+                mostrarMensaje('❌ Agrega items primero', 'error');
+                return;
             }
+            const emailCliente = extraerEmail(storage.cliente.contacto) || '';
+            dom.emailDestinatario.value = emailCliente;
+            dom.emailAsunto.value = `Presupuesto Nº ${storage.ultimoNumeroPresupuesto} - ${storage.empresa.nombre}`;
+            dom.emailMensaje.value = '';
+            actualizarVistaPreviaCorreo();
+            dom.emailModal.classList.add('show');
+        }
+
+        function cerrarModalEmail() {
+            dom.emailModal.classList.remove('show');
+        }
+
+        function extraerEmail(texto) {
+            if (!texto) return '';
+            const match = texto.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+            return match ? match[0] : '';
+        }
+
+        function generarCuerpoCorreo(mensajeAdicional = '') {
+            const subtotal = storage.items.reduce((s, i) => s + i.cantidad * i.valor, 0);
+            const iva = subtotal * 0.19;
+            const total = subtotal + iva;
+            const fecha = new Date().toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            let cuerpo = `PRESUPUESTO Nº ${storage.ultimoNumeroPresupuesto}\n`;
+            cuerpo += `========================================\n\n`;
+            cuerpo += `DE: ${storage.empresa.nombre}\n`;
+            if (storage.empresa.rut) cuerpo += `RUT: ${storage.empresa.rut}\n`;
+            if (storage.empresa.direccion) cuerpo += `Dirección: ${storage.empresa.direccion}\n`;
+            if (storage.empresa.contacto) cuerpo += `Contacto: ${storage.empresa.contacto}\n\n`;
+            cuerpo += `PARA: ${storage.cliente.nombre || 'No especificado'}\n`;
+            if (storage.cliente.empresa) cuerpo += `Empresa: ${storage.cliente.empresa}\n`;
+            if (storage.cliente.direccion) cuerpo += `Dirección: ${storage.cliente.direccion}\n`;
+            if (storage.cliente.contacto) cuerpo += `Contacto: ${storage.cliente.contacto}\n\n`;
+            cuerpo += `Fecha: ${fecha}\nVálido por: 30 días\n\n`;
+            cuerpo += `----------------------------------------\n`;
+            cuerpo += `DETALLE:\n`;
+            storage.items.forEach(item => {
+                const totalItem = item.cantidad * item.valor;
+                cuerpo += `  ${item.descripcion}  ${item.cantidad} x ${formatearMoneda(item.valor)} = ${formatearMoneda(totalItem)}\n`;
+            });
+            cuerpo += `\n----------------------------------------\n`;
+            cuerpo += `Subtotal: ${formatearMoneda(subtotal)}\n`;
+            cuerpo += `IVA (19%): ${formatearMoneda(iva)}\n`;
+            cuerpo += `TOTAL: ${formatearMoneda(total)}\n\n`;
+            if (mensajeAdicional) cuerpo += `Mensaje: ${mensajeAdicional}\n\n`;
+            cuerpo += `Atentamente,\n${storage.empresa.nombre}\n`;
+            return cuerpo;
+        }
+
+        function actualizarVistaPreviaCorreo() {
+            const mensaje = dom.emailMensaje.value;
+            dom.emailPreview.textContent = generarCuerpoCorreo(mensaje);
+        }
+
+        function enviarCorreo() {
+            const destinatario = dom.emailDestinatario.value.trim();
+            const asunto = dom.emailAsunto.value.trim();
+            const mensaje = dom.emailMensaje.value.trim();
+            if (!destinatario) { mostrarMensaje('❌ Ingresa un destinatario', 'error'); return; }
+            if (!asunto) { mostrarMensaje('❌ Ingresa un asunto', 'error'); return; }
+
+            const cuerpo = generarCuerpoCorreo(mensaje);
+            const mailto = `mailto:${destinatario}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+            window.location.href = mailto;
+            cerrarModalEmail();
+            mostrarMensaje('✓ Correo listo para enviar');
+            // Incrementar número al enviar
+            storage.ultimoNumeroPresupuesto++;
+            guardarDatos();
+            actualizarPreview();
+        }
+
+        // ---------- PWA ----------
+        function updateOnlineStatus() {
+            isOnline = navigator.onLine;
+            dom.offlineStatus.classList.toggle('show', !isOnline);
+            if (isOnline) mostrarMensaje('✅ Conexión restaurada');
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('SW registrado'))
+                .catch(() => console.log('SW no registrado'));
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            dom.installButton.classList.add('show');
+            dom.installButton.onclick = () => {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => {
+                    dom.installButton.classList.remove('show');
+                    deferredPrompt = null;
+                });
+            };
+        });
+
+        window.addEventListener('appinstalled', () => {
+            dom.installButton.classList.remove('show');
+            deferredPrompt = null;
+        });
+
+        // ---------- INICIALIZACIÓN ----------
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarDatos();
+            // Listeners para cambios en campos de empresa/cliente
+            ['empresaNombre', 'empresaRut', 'empresaDireccion', 'empresaContacto'].forEach(id => {
+                dom[id].addEventListener('change', function() {
+                    storage.empresa[this.id.replace('empresa', '').toLowerCase()] = this.value;
+                    guardarDatos();
+                    actualizarPreview();
+                });
+            });
+            ['clienteNombre', 'clienteEmpresa', 'clienteDireccion', 'clienteContacto'].forEach(id => {
+                dom[id].addEventListener('change', function() {
+                    storage.cliente[this.id.replace('cliente', '').toLowerCase()] = this.value;
+                    guardarDatos();
+                    actualizarPreview();
+                });
+            });
+            dom.emailMensaje.addEventListener('input', actualizarVistaPreviaCorreo);
+            updateOnlineStatus();
         });
     </script>
 </body>
