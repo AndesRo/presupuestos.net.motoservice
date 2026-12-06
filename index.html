@@ -45,52 +45,25 @@
     <!-- Botón instalación PWA -->
     <button id="installButton" class="install-button">📱 Instalar App</button>
 
-    <!-- Modal correo -->
-    <div id="emailModal" class="modal-overlay">
-        <div class="modal">
-            <div class="modal-header">
-                <h3 class="modal-title">Enviar por correo</h3>
-                <button class="modal-close" onclick="cerrarModalEmail()">×</button>
-            </div>
-            <div class="form-group">
-                <label>Destinatario</label>
-                <input type="email" id="emailDestinatario" placeholder="cliente@correo.com">
-            </div>
-            <div class="form-group">
-                <label>Asunto</label>
-                <input type="text" id="emailAsunto" placeholder="Asunto del correo">
-            </div>
-            <div class="form-group">
-                <label>Mensaje adicional (opcional)</label>
-                <textarea id="emailMensaje" rows="3" placeholder="Escribe un mensaje personalizado..."></textarea>
-            </div>
-            <div class="form-group">
-                <label>Vista previa (el PDF se adjunta automáticamente)</label>
-                <div id="emailPreview" class="email-preview"></div>
-            </div>
-            <div id="emailEstado" class="email-estado" role="status" aria-live="polite"></div>
-            <div class="email-actions">
-                <button class="btn btn-secondary" id="btnCancelarCorreo" onclick="cerrarModalEmail()">Cancelar</button>
-                <button class="btn btn-email" id="btnEnviarCorreo" onclick="enviarCorreo()"><svg class="ico"
-                        viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m22 2-7 20-4-9-9-4Z" />
-                        <path d="M22 2 11 13" />
-                    </svg> Enviar PDF al cliente</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Modal de confirmación de envío -->
+    <div id="toastGlobal" class="toast-global" role="status" aria-live="polite"></div>
+
     <div id="confirmModal" class="modal-overlay modal-confirm" role="alertdialog" aria-labelledby="confirmTitulo">
         <div class="modal">
             <div class="confirm-icono">!</div>
             <h3 class="modal-title" id="confirmTitulo" style="text-align:center;">¿Enviar este presupuesto?</h3>
-            <p class="confirm-texto">Se enviará el PDF por correo al cliente. <b>Esta acción no se puede deshacer</b> y,
-                una vez enviado, el formulario se limpiará.</p>
+            <p class="confirm-texto">Se enviará el PDF por correo al cliente. <b>Esta acción no se puede deshacer</b>
+            </p>
             <div id="confirmResumen" class="confirm-resumen"></div>
+            <div id="confirmEstado" class="email-estado" role="status" aria-live="polite"></div>
             <div class="email-actions">
-                <button class="btn btn-secondary" onclick="cerrarConfirmacion()">Volver y revisar</button>
-                <button class="btn btn-email" id="btnConfirmarEnvio" onclick="confirmarEnvio()">Sí, enviar</button>
+                <button class="btn btn-secondary" id="btnCancelarEnvio" onclick="cerrarConfirmacion()">Volver y
+                    revisar</button>
+                <button class="btn btn-email" id="btnConfirmarEnvio" onclick="confirmarEnvio()"><svg class="ico"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m22 2-7 20-4-9-9-4Z" />
+                        <path d="M22 2 11 13" />
+                    </svg> Sí, enviar</button>
             </div>
         </div>
     </div>
@@ -163,15 +136,15 @@
                     <input type="text" id="clienteDireccion" placeholder="Calle 456, Ciudad">
                 </div>
                 <div class="form-group">
-                    <label>Contacto</label>
+                    <label>Correo Electronico </label>
                     <input type="text" id="clienteContacto" placeholder="cliente@correo.com">
                 </div>
 
-                <div class="section-title" style="margin-top: 12px;">Servicio a realizar</div>
+                <div class="section-title" style="margin-top: 12px;">Detalle del Servicio</div>
                 <div class="form-group">
-                    <label>Descripción del servicio</label>
+                    <label>Detalle</label>
                     <textarea id="servicioDescripcion" rows="4" maxlength="1000"
-                        placeholder="Ej: Mantención completa de motosierra: cambio de bujía, filtro de aire, afilado de cadena y ajuste de carburador."></textarea>
+                        placeholder="Aqui detalle del servicio... "></textarea>
                 </div>
 
                 <div class="section-title" style="margin-top: 12px;">Agregar item</div>
@@ -185,7 +158,7 @@
                         <input type="number" id="itemCantidad" value="1" min="1">
                     </div>
                     <div>
-                        <label>Valor unitario (CLP)</label>
+                        <label>Valor unitario</label>
                         <input type="number" id="itemValor" placeholder="0" min="0" step="1000">
                     </div>
                 </div>
@@ -234,7 +207,7 @@
                             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                             <rect x="6" y="14" width="12" height="8" />
                         </svg> Imprimir</button>
-                    <button class="btn btn-email" onclick="compartirPorCorreo()"><svg class="ico" viewBox="0 0 24 24"
+                    <button class="btn btn-email" onclick="enviarPresupuesto()"><svg class="ico" viewBox="0 0 24 24"
                             aria-hidden="true">
                             <rect x="2" y="4" width="20" height="16" rx="2" />
                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -256,7 +229,7 @@
                 <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                 <circle cx="12" cy="12" r="3" />
             </svg><span>Vista previa</span></button>
-        <button class="nav-item nav-cta" onclick="compartirPorCorreo()"><svg class="ico" viewBox="0 0 24 24"
+        <button class="nav-item nav-cta" onclick="enviarPresupuesto()"><svg class="ico" viewBox="0 0 24 24"
                 aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -281,7 +254,7 @@
                 nombreFormateado: '<span class="servi">SERVI</span> <span class="agro">AGRO</span>',
                 rut: '13.156.369-8',
                 direccion: 'Quechereguas 2356, Molina, Chile',
-                contacto: 'servimotomolina@gmail.com - +56 9 1234 5678'
+                contacto: 'servimotomolina@gmail.com - +56 9 88772902'
             },
             servimoto: {
                 id: 'servimoto',
@@ -289,7 +262,7 @@
                 nombreFormateado: '<span class="servi">SERVI</span> <span class="moto">MOTO MOLINA</span>',
                 rut: '13.156.369-8',
                 direccion: 'Quechereguas 2356, Molina, Chile',
-                contacto: 'servimotomolina@gmail.com - +56 9 8765 4321'
+                contacto: 'servimotomolina@gmail.com - +56 9 88772902'
             }
         };
 
@@ -341,15 +314,13 @@
             budgetPreview: $('budgetPreview'),
             successMessage: $('successMessage'),
             ultimoEnvio: $('ultimoEnvio'),
-            emailEstado: $('emailEstado'),
-            btnEnviarCorreo: $('btnEnviarCorreo'),
-            btnCancelarCorreo: $('btnCancelarCorreo'),
+            confirmModal: $('confirmModal'),
+            confirmResumen: $('confirmResumen'),
+            confirmEstado: $('confirmEstado'),
+            btnConfirmarEnvio: $('btnConfirmarEnvio'),
+            btnCancelarEnvio: $('btnCancelarEnvio'),
+            toastGlobal: $('toastGlobal'),
             printableBudget: $('printableBudget'),
-            emailModal: $('emailModal'),
-            emailDestinatario: $('emailDestinatario'),
-            emailAsunto: $('emailAsunto'),
-            emailMensaje: $('emailMensaje'),
-            emailPreview: $('emailPreview'),
             offlineStatus: $('offlineStatus'),
             installButton: $('installButton')
         };
@@ -752,7 +723,7 @@
                 doc.setFillColor(...ROJO);
                 doc.rect(M, y + 4, 1.6, hBox - 8, 'F');
                 doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(...GRIS);
-                doc.text('SERVICIO A REALIZAR', M + 6, y + 8.2);
+                doc.text('DETALLE DEL SERVICIO', M + 6, y + 8.2);
                 doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(...TEXTO);
                 lineas.forEach((l, i) => doc.text(l, M + 6, y + 14.5 + i * 4.9));
                 y += hBox + 8;
@@ -807,7 +778,7 @@
             doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(...GRIS);
             doc.text('CONDICIONES', M, ty + 3);
             doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...TEXTO);
-            doc.splitTextToSize('Presupuesto válido por 30 días desde su fecha de emisión. Valores expresados en pesos chilenos (CLP). El total incluye IVA (19%).', 84)
+            doc.splitTextToSize('Presupuesto válido por 30 días desde su fecha de emisión. El total incluye IVA (19%).', 84)
                 .forEach((l, i) => doc.text(l, M, ty + 9 + i * 4.3));
 
             const bw = 80, bx = W - M - bw;
@@ -933,35 +904,28 @@
             mostrarMensaje('✓ Impresión enviada');
         }
 
-        // ---------- CORREO ----------
-        function compartirPorCorreo() {
-            if (!storage.items.length) {
-                mostrarMensaje('❌ Agrega items primero', 'error');
-                return;
-            }
-            const emailCliente = extraerEmail(storage.cliente.contacto) || '';
-            dom.emailDestinatario.value = emailCliente;
-            dom.emailAsunto.value = `Presupuesto Nº ${storage.ultimoNumeroPresupuesto} - ${storage.empresa.nombre}`;
-            dom.emailMensaje.value = '';
-            actualizarVistaPreviaCorreo();
-            dom.emailModal.classList.add('show');
+        // ---------- CORREO: envío directo desde la vista previa ----------
+        const REGEX_EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[A-Za-z]{2,}$/;
+        let destinoEnvio = '';
+
+        // Aviso flotante visible en cualquier pestaña (también en móvil)
+        let toastTimer = null;
+        function avisar(texto, tipo = 'ok') {
+            const t = dom.toastGlobal;
+            t.textContent = texto;
+            t.className = 'toast-global show ' + tipo;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 4200);
         }
 
-        function cerrarModalEmail() {
-            if (enviandoCorreo) return; // no cerrar mientras se envía
-            dom.emailModal.classList.remove('show');
-            setEstadoEnvio('');
-        }
-
-        // Estado visual dentro del modal: '' | 'enviando' | 'error'
+        // Estado dentro de la ventana de confirmación: '' | 'enviando' | 'error'
         function setEstadoEnvio(estado, texto = '') {
-            const el = dom.emailEstado;
-            el.className = 'email-estado' + (estado ? ' ' + estado : '');
-            el.textContent = estado === 'enviando' ? '⏳ Generando PDF y enviando…' : texto;
-            dom.btnEnviarCorreo.disabled = estado === 'enviando';
-            dom.btnCancelarCorreo.disabled = estado === 'enviando';
-            if (!dom.btnEnviarCorreo.dataset.html) dom.btnEnviarCorreo.dataset.html = dom.btnEnviarCorreo.innerHTML;
-            dom.btnEnviarCorreo.innerHTML = estado === 'enviando' ? 'Enviando…' : dom.btnEnviarCorreo.dataset.html;
+            dom.confirmEstado.className = 'email-estado' + (estado ? ' ' + estado : '');
+            dom.confirmEstado.textContent = estado === 'enviando' ? '⏳ Generando PDF y enviando…' : texto;
+            dom.btnConfirmarEnvio.disabled = estado === 'enviando';
+            dom.btnCancelarEnvio.disabled = estado === 'enviando';
+            if (!dom.btnConfirmarEnvio.dataset.html) dom.btnConfirmarEnvio.dataset.html = dom.btnConfirmarEnvio.innerHTML;
+            dom.btnConfirmarEnvio.innerHTML = estado === 'enviando' ? 'Enviando…' : dom.btnConfirmarEnvio.dataset.html;
         }
 
         // Aviso persistente (queda en pantalla y se guarda) del último presupuesto enviado
@@ -978,105 +942,48 @@
             return match ? match[0] : '';
         }
 
-        function generarCuerpoCorreo(mensajeAdicional = '') {
-            const { subtotal, iva, total } = calcularTotales();
-            const fecha = new Date().toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' });
-
-            let cuerpo = `PRESUPUESTO Nº ${storage.ultimoNumeroPresupuesto}\n`;
-            cuerpo += `========================================\n\n`;
-            cuerpo += `DE: ${storage.empresa.nombre}\n`;
-            if (storage.empresa.rut) cuerpo += `RUT: ${storage.empresa.rut}\n`;
-            if (storage.empresa.direccion) cuerpo += `Dirección: ${storage.empresa.direccion}\n`;
-            if (storage.empresa.contacto) cuerpo += `Contacto: ${storage.empresa.contacto}\n\n`;
-            cuerpo += `PARA: ${storage.cliente.nombre || 'No especificado'}\n`;
-            if (storage.cliente.empresa) cuerpo += `Empresa: ${storage.cliente.empresa}\n`;
-            if (storage.cliente.direccion) cuerpo += `Dirección: ${storage.cliente.direccion}\n`;
-            if (storage.cliente.contacto) cuerpo += `Contacto: ${storage.cliente.contacto}\n\n`;
-            cuerpo += `Fecha: ${fecha}\nVálido por: 30 días\n\n`;
-            if (storage.servicio) cuerpo += `SERVICIO A REALIZAR:\n${storage.servicio}\n\n`;
-            cuerpo += `----------------------------------------\n`;
-            cuerpo += `DETALLE:\n`;
-            storage.items.forEach(item => {
-                const totalItem = item.cantidad * item.valor;
-                cuerpo += `  ${item.descripcion}  ${item.cantidad} x ${formatearMoneda(item.valor)} = ${formatearMoneda(totalItem)}\n`;
-            });
-            cuerpo += `\n----------------------------------------\n`;
-            cuerpo += `Subtotal: ${formatearMoneda(subtotal)}\n`;
-            cuerpo += `IVA (19%): ${formatearMoneda(iva)}\n`;
-            cuerpo += `TOTAL: ${formatearMoneda(total)}\n\n`;
-            if (mensajeAdicional) cuerpo += `Mensaje: ${mensajeAdicional}\n\n`;
-            cuerpo += `Atentamente,\n${storage.empresa.nombre}\n`;
-            return cuerpo;
-        }
-
-        function actualizarVistaPreviaCorreo() {
-            const mensaje = dom.emailMensaje.value;
-            if (!EMAIL_CONFIG.endpoint) {
-                // Sin backend configurado: se usa el modo antiguo (mailto, sin PDF adjunto)
-                dom.emailPreview.textContent = generarCuerpoCorreo(mensaje);
+        // Paso 1 (botón "Enviar por correo"): validar y pedir confirmación
+        function enviarPresupuesto() {
+            if (enviandoCorreo) return;
+            if (!storage.items.length) { avisar('❌ Agrega items primero', 'error'); return; }
+            if (!EMAIL_CONFIG.endpoint) { avisar('❌ Envío automático no configurado (falta EMAIL_CONFIG en index.html)', 'error'); return; }
+            const destinatario = extraerEmail(storage.cliente.contacto);
+            if (!destinatario || !REGEX_EMAIL.test(destinatario)) {
+                avisar('❌ Falta el correo del cliente. Escríbelo en "Contacto".', 'error');
+                cambiarVista('datos');
+                dom.clienteContacto.focus();
                 return;
             }
-            const { total } = calcularTotales();
-            dom.emailPreview.textContent =
-                `${storage.cliente.nombre ? 'Hola ' + storage.cliente.nombre : 'Hola'},\n\n` +
-                `Te enviamos el Presupuesto Nº ${storage.ultimoNumeroPresupuesto} de ${storage.empresa.nombre}. ` +
-                `El detalle completo está en el PDF adjunto.\n\n` +
-                (mensaje ? `${mensaje}\n\n` : '') +
-                (storage.servicio ? `SERVICIO A REALIZAR:\n${storage.servicio}\n\n` : '') +
-                `DETALLE: ${storage.items.length} ítem(s) · TOTAL ${formatearMoneda(total)} (IVA incluido)\n\n` +
-                `(El correo real incluye logo, tabla con el detalle y totales con diseño.)\n` +
-                `📎 Presupuesto_${storage.ultimoNumeroPresupuesto}.pdf`;
-        }
-
-        // Paso 1: validar y pedir confirmación
-        function enviarCorreo() {
-            if (enviandoCorreo) return;
-            const destinatario = dom.emailDestinatario.value.trim();
-            const asunto = dom.emailAsunto.value.trim();
-            if (!destinatario) { setEstadoEnvio('error', '❌ Ingresa un destinatario'); return; }
-            if (!/^[^\s@,;]+@[^\s@,;]+\.[A-Za-z]{2,}$/.test(destinatario)) { setEstadoEnvio('error', '❌ El correo del cliente no es válido'); return; }
-            if (!asunto) { setEstadoEnvio('error', '❌ Ingresa un asunto'); return; }
+            destinoEnvio = destinatario;
             setEstadoEnvio('');
 
             const { total } = calcularTotales();
             const fila = (k, v) => `<div class="confirm-fila"><span>${k}</span><b>${escaparHTML(v)}</b></div>`;
-            document.getElementById('confirmResumen').innerHTML =
+            dom.confirmResumen.innerHTML =
                 fila('Presupuesto', `Nº ${storage.ultimoNumeroPresupuesto}`) +
                 fila('Cliente', storage.cliente.nombre || 'No especificado') +
                 fila('Enviar a', destinatario) +
                 fila('Ítems', String(storage.items.length)) +
                 fila('Total', formatearMoneda(total));
-            document.getElementById('confirmModal').classList.add('show');
+            dom.confirmModal.classList.add('show');
         }
 
         function cerrarConfirmacion() {
-            document.getElementById('confirmModal').classList.remove('show');
+            if (enviandoCorreo) return;          // no cerrar mientras se envía
+            dom.confirmModal.classList.remove('show');
+            setEstadoEnvio('');
         }
 
         function confirmarEnvio() {
-            cerrarConfirmacion();
             ejecutarEnvio();
         }
 
-        // Paso 2: envío real
+        // Paso 2 ("Sí, enviar"): envío real
         async function ejecutarEnvio() {
             if (enviandoCorreo) return;
-            const destinatario = dom.emailDestinatario.value.trim();
-            const asunto = dom.emailAsunto.value.trim();
-            const mensaje = dom.emailMensaje.value.trim();
-            if (!destinatario) { setEstadoEnvio('error', '❌ Ingresa un destinatario'); return; }
-            if (!/^[^\s@,;]+@[^\s@,;]+\.[A-Za-z]{2,}$/.test(destinatario)) { setEstadoEnvio('error', '❌ El correo del cliente no es válido'); return; }
-            if (!asunto) { setEstadoEnvio('error', '❌ Ingresa un asunto'); return; }
-
-            // Sin backend configurado → comportamiento anterior (mailto, sin adjunto)
-            if (!EMAIL_CONFIG.endpoint) {
-                const cuerpo = generarCuerpoCorreo(mensaje);
-                window.location.href = `mailto:${destinatario}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-                cerrarModalEmail();
-                mostrarMensaje('⚠️ Envío automático no configurado: se abrió tu correo (sin PDF adjunto)', 'error');
-                return;
-            }
-
+            const destinatario = destinoEnvio;
+            const asunto = `Presupuesto Nº ${storage.ultimoNumeroPresupuesto} - ${storage.empresa.nombre}`;
+            if (!REGEX_EMAIL.test(destinatario)) { setEstadoEnvio('error', '❌ El correo del cliente no es válido'); return; }
             if (!navigator.onLine) { setEstadoEnvio('error', '❌ Sin conexión. Conéctate a internet para enviar.'); return; }
 
             enviandoCorreo = true;
@@ -1097,7 +1004,7 @@
                         empresaId: storage.razonSocialActual,
                         to: destinatario,
                         subject: asunto,
-                        message: mensaje,
+                        message: '',
                         numero: String(numero),
                         clienteNombre: storage.cliente.nombre || '',
                         clienteEmpresa: storage.cliente.empresa || '',
@@ -1121,33 +1028,31 @@
                 const res = await resp.json();
                 if (!res.ok) throw new Error(res.error || 'El servidor rechazó el envío');
 
-                // Éxito: notificar al usuario y avanzar el número solo ahora
+                // Éxito: avanzar el número, guardar el aviso y dejar el formulario limpio
                 storage.ultimoEnvio = {
                     numero,
                     to: destinatario,
                     fecha: new Date().toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' })
                 };
                 storage.ultimoNumeroPresupuesto++;
-                vaciarDatosPresupuesto();          // formulario limpio para el siguiente presupuesto
+                vaciarDatosPresupuesto();
                 guardarDatos();
                 enviandoCorreo = false;
-                setEstadoEnvio('');
-                dom.emailModal.classList.remove('show');
+                cerrarConfirmacion();
                 actualizarPreview();
                 mostrarItemsRecientes();
                 mostrarUltimoEnvio();
                 cambiarVista('previa');            // en móvil, muestra la confirmación
-                mostrarMensaje(`✓ Presupuesto Nº ${numero} enviado a ${destinatario}. Formulario limpiado.`);
+                avisar(`✓ Presupuesto Nº ${numero} enviado a ${destinatario}. Formulario limpiado.`);
             } catch (e) {
                 const msg = e.name === 'AbortError'
                     ? 'Tiempo de espera agotado. Revisa tu conexión e inténtalo de nuevo.'
                     : (e.message === 'Failed to fetch' ? 'No se pudo contactar el servicio de envío.' : e.message);
+                enviandoCorreo = false;
                 setEstadoEnvio('error', '❌ No se envió: ' + msg + ' (el número de presupuesto no se consumió)');
             } finally {
                 clearTimeout(timer);
                 enviandoCorreo = false;
-                dom.btnEnviarCorreo.disabled = false;
-                dom.btnCancelarCorreo.disabled = false;
             }
         }
 
@@ -1226,7 +1131,6 @@
                 guardarDatos();
                 actualizarPreview();
             });
-            dom.emailMensaje.addEventListener('input', actualizarVistaPreviaCorreo);
             updateOnlineStatus();
         });
     </script>

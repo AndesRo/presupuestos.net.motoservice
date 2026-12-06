@@ -1076,6 +1076,39 @@ body {
     color: #991B1B;
 }
 
+/* ===== AVISO FLOTANTE ===== */
+.toast-global {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translate(-50%, -140%);
+    width: max-content;
+    max-width: min(92vw, 520px);
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: var(--color-ink);
+    color: #fff;
+    border-left: 5px solid var(--color-yellow);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 16px 40px rgba(17, 17, 17, .35);
+    z-index: 4000;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .3s cubic-bezier(.34, 1.3, .64, 1), opacity .2s;
+}
+
+.toast-global.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+.toast-global.error {
+    border-left-color: var(--color-primary-light);
+    background: #2a1210;
+}
+
 /* ===== CONFIRMACIÓN DE ENVÍO ===== */
 .modal-confirm {
     z-index: 2100;
@@ -1267,10 +1300,11 @@ body {
     }
 
     .export-buttons .btn-email {
-        display: none;
+        grid-column: 1 / -1;
+        order: -1;
     }
 
-    /* ya existe "Enviar" en la barra inferior */
+    /* Enviar: botón ancho arriba */
     #budgetPreview {
         overflow-x: auto;
     }

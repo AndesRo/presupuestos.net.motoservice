@@ -5,7 +5,7 @@
  *  - Peticiones POST (envío al backend de correo) NUNCA se interceptan.
  * Al cambiar archivos de la app, sube el número de VERSION para limpiar cachés antiguas.
  */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'presupuestos-' + VERSION;
 
 const APP_SHELL = [
