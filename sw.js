@@ -1,11 +1,5 @@
-/* Service Worker — Presupuestos SERVI AGRO / MOTO MOLINA
- * Estrategia:
- *  - Navegación (index.html): red primero, con respaldo en caché → siempre se actualiza si hay internet.
- *  - Resto de recursos (CSS, logo, íconos, jsPDF, fuentes): caché primero, y se refresca en segundo plano.
- *  - Peticiones POST (envío al backend de correo) NUNCA se interceptan.
- * Al cambiar archivos de la app, sube el número de VERSION para limpiar cachés antiguas.
- */
-const VERSION = 'v6';
+/* Service Worker — Presupuestos SERVI AGRO / MOTO MOLINA */
+const VERSION = 'v7';
 const CACHE = 'presupuestos-' + VERSION;
 
 const APP_SHELL = [
@@ -29,8 +23,6 @@ self.addEventListener('install', event => {
     event.waitUntil((async () => {
         const cache = await caches.open(CACHE);
         await cache.addAll(APP_SHELL);
-        // Los scripts de CDN se guardan de forma tolerante: si uno falla, no se rompe la instalación
-        // (cdnjs responde con CORS, por eso cache.add funciona; una respuesta "opaque" haría fallar add())
         await Promise.all(CDN.map(url => cache.add(url).catch(() => { })));
         await self.skipWaiting();
     })());
@@ -46,15 +38,15 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
     const req = event.request;
-    if (req.method !== 'GET') return;                       // no tocar POST (envío de correo)
+    if (req.method !== 'GET') return;
     const url = new URL(req.url);
     if (url.hostname === 'script.google.com' || url.hostname.endsWith('googleusercontent.com')) return;
 
-    // Navegación: red primero, caché como respaldo
     if (req.mode === 'navigate') {
         event.respondWith((async () => {
             try {
-                const resp = await fetch(req);
+                // no-store: evita que el navegador sirva index.html viejo desde caché HTTP
+                const resp = await fetch(req, { cache: 'no-store' });
                 const cache = await caches.open(CACHE);
                 cache.put('./index.html', resp.clone());
                 return resp;
@@ -65,7 +57,6 @@ self.addEventListener('fetch', event => {
         return;
     }
 
-    // Recursos: caché primero + actualización en segundo plano
     event.respondWith((async () => {
         const cache = await caches.open(CACHE);
         const cacheado = await cache.match(req);

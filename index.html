@@ -271,8 +271,8 @@
         // y el mismo TOKEN que guardaste en las Propiedades del script.
         // Ver INSTALACION-ENVIO-CORREO.md
         const EMAIL_CONFIG = {
-            endpoint: 'https://script.google.com/macros/s/AKfycbwHnONRIZgTG1fn4TN4Giko3Nu4f1s961d1o2lPUWczfMRwWzBlZwzUyNmOjPUsT-klvQ/exec',   // ej: 'https://script.google.com/macros/s/AKfycb.../exec'
-            token: 'Contrapuesto2230'       // ej: 'una-clave-larga-y-aleatoria'
+            endpoint: 'https://script.google.com/macros/s/AKfycbyH8gTG-pR3nAmvs8U2MUYrSMHdnp2gRWtliITVelktzQ7d63hT-CflXo92Qno885GWRA/exec',   // ej: 'https://script.google.com/macros/s/AKfycb.../exec'
+            token: 'laboratorioprueba007898'       // ej: 'una-clave-larga-y-aleatoria'
         };
         let enviandoCorreo = false;
 
@@ -602,13 +602,12 @@
         // ---------- PDF ----------
         // Construye el PDF (sin descargarlo). Lo usan "PDF" y "Enviar por correo".
         function construirPDF() {
-            // PDF sobre fondo blanco, sin logos ni bloques negros (listo para imprimir)
             const doc = new jsPDF('p', 'mm', 'a4');
             const W = doc.internal.pageSize.getWidth();
             const H = doc.internal.pageSize.getHeight();
             const M = 16;
             const NEGRO = [17, 17, 17], ROJO = [201, 48, 30], AMARILLO = [251, 240, 78];
-            const GRIS = [107, 107, 114], TEXTO = [51, 51, 56], LINEA = [220, 220, 212];
+            const GRIS = [107, 107, 114], TEXTO = [51, 51, 56], LINEA = [230, 230, 224];
             const emp = storage.empresa, cli = storage.cliente;
             const numero = storage.ultimoNumeroPresupuesto;
             const { subtotal, iva, total } = calcularTotales();
@@ -616,120 +615,110 @@
             const fecha = ahora.toLocaleDateString('es-CL');
             const fechaLarga = ahora.toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' });
 
-            const franja = () => {                         // franja fina amarilla + roja en el borde superior
-                doc.setFillColor(...AMARILLO); doc.rect(0, 0, W * 0.7, 3, 'F');
-                doc.setFillColor(...ROJO); doc.rect(W * 0.7, 0, W * 0.3, 3, 'F');
+            const franja = () => {
+                doc.setFillColor(...AMARILLO); doc.rect(0, 0, W * 0.7, 4, 'F');
+                doc.setFillColor(...ROJO); doc.rect(W * 0.7, 0, W * 0.3, 4, 'F');
             };
             franja();
 
-            // ---------- Encabezado ----------
+            // ===== ENCABEZADO =====
             const partes = String(emp.nombre || '').toUpperCase().split(' ');
             const primero = partes.shift() || '';
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(20);
+            doc.setFontSize(24);
             doc.setTextColor(...NEGRO);
-            doc.text(primero, M, 20);
+            doc.text(primero, M, 22);
             doc.setTextColor(...ROJO);
-            doc.text(partes.join(' '), M + doc.getTextWidth(primero + ' '), 20);
+            doc.text(partes.join(' '), M + doc.getTextWidth(primero + ' '), 22);
 
+            // Datos empresa debajo del nombre
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9);
             doc.setTextColor(...GRIS);
-            let ly = 26.5;
+            let ly = 29;
             [emp.rut ? `RUT ${emp.rut}` : '', emp.direccion, emp.contacto].filter(Boolean).forEach(t => {
-                doc.splitTextToSize(String(t), W - 2 * M - 70).forEach(l => { doc.text(l, M, ly); ly += 4.5; });
+                doc.splitTextToSize(String(t), W - 2 * M - 80).forEach(l => { doc.text(l, M, ly); ly += 4.5; });
             });
 
-            // Nº dentro de una píldora amarilla (derecha)
+            // Bloque derecho: PRESUPUESTO Nº
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(8.5);
+            doc.setFontSize(9);
             doc.setTextColor(...GRIS);
-            doc.text('P R E S U P U E S T O', W - M, 13.5, { align: 'right' });
-            doc.setFontSize(17);
-            const txtNum = `Nº ${numero}`;
-            const tw = doc.getTextWidth(txtNum);
-            doc.setFillColor(...AMARILLO);
-            doc.setDrawColor(...NEGRO);
-            doc.setLineWidth(0.5);
-            doc.roundedRect(W - M - tw - 10, 16.5, tw + 10, 11, 5.5, 5.5, 'FD');
+            doc.text('P R E S U P U E S T O', W - M, 14, { align: 'right' });
+            doc.setFontSize(26);
             doc.setTextColor(...NEGRO);
-            doc.text(txtNum, W - M - 5, 24.2, { align: 'right' });
+            doc.text(`Nº ${numero}`, W - M, 26, { align: 'right' });
+
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9);
             doc.setTextColor(...GRIS);
-            doc.text(fechaLarga, W - M, 33.5, { align: 'right' });
+            doc.text(fechaLarga, W - M, 33, { align: 'right' });
 
-            const lineaY = Math.max(40, ly + 0.5);
-            doc.setDrawColor(...NEGRO);
-            doc.setLineWidth(0.6);
+            // Línea divisoria
+            const lineaY = Math.max(42, ly + 2);
+            doc.setDrawColor(...NEGRO); doc.setLineWidth(0.8);
             doc.line(M, lineaY, W - M, lineaY);
 
-            // ---------- Tarjetas (solo contorno): cliente / detalles ----------
-            let y = lineaY + 8;
-            const cw = (W - 2 * M - 6) / 2;
-            const cliLineas = [];
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9.5);
-            [cli.empresa, cli.direccion, cli.contacto].filter(Boolean).forEach(t => {
-                doc.splitTextToSize(String(t), cw - 12).forEach(l => cliLineas.push(l));
-            });
-            const nombreCli = doc.splitTextToSize(cli.nombre || 'No especificado', cw - 12);
-            const alto = Math.max(30, 15 + nombreCli.length * 5.5 + cliLineas.length * 4.8 + 3);
-
-            doc.setDrawColor(...LINEA);
-            doc.setLineWidth(0.5);
-            doc.roundedRect(M, y, cw, alto, 3, 3, 'S');
-            doc.roundedRect(M + cw + 6, y, cw, alto, 3, 3, 'S');
-            doc.setFillColor(...ROJO);
-            doc.rect(M, y + 5, 1.6, 6, 'F');
-            doc.rect(M + cw + 6, y + 5, 1.6, 6, 'F');
+            // ===== CLIENTE / DETALLES (dos columnas limpias) =====
+            let y = lineaY + 10;
+            const cw = (W - 2 * M - 8) / 2;
 
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(7.5);
+            doc.setFontSize(8);
             doc.setTextColor(...GRIS);
-            doc.text('CLIENTE', M + 6, y + 9.2);
-            doc.text('DETALLES', M + cw + 12, y + 9.2);
+            doc.text('CLIENTE', M, y);
+            doc.text('DETALLES', M + cw + 8, y);
+            doc.setDrawColor(...LINEA); doc.setLineWidth(0.3);
+            doc.line(M, y + 2, M + cw, y + 2);
+            doc.line(M + cw + 8, y + 2, M + 2 * cw + 8, y + 2);
 
-            let cy = y + 16;
+            // Columna cliente
+            let yCli = y + 8;
+            doc.setFont('helvetica', 'bold');
             doc.setFontSize(11);
             doc.setTextColor(...NEGRO);
-            nombreCli.forEach(l => { doc.text(l, M + 6, cy); cy += 5.5; });
+            doc.text(cli.nombre || 'No especificado', M, yCli);
+            yCli += 5.5;
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9.5);
             doc.setTextColor(...TEXTO);
-            cliLineas.forEach(l => { doc.text(l, M + 6, cy); cy += 4.8; });
+            [cli.empresa, cli.direccion, cli.contacto].filter(Boolean).forEach(t => {
+                doc.splitTextToSize(String(t), cw - 2).forEach(l => { doc.text(l, M, yCli); yCli += 4.8; });
+            });
 
-            const dx = M + cw + 12;
-            let dy = y + 16;
+            // Columna detalles
+            const rx = M + cw + 8;
+            let yDet = y + 8;
             [['Fecha de emisión', fecha], ['Válido por', '30 días'], ['Moneda', 'Pesos chilenos (CLP)']].forEach(([k, v]) => {
                 doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...GRIS);
-                doc.text(k, dx, dy);
+                doc.text(k, rx, yDet);
                 doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(...NEGRO);
-                doc.text(v, M + 2 * cw + 6 - 6, dy, { align: 'right' });
-                dy += 6.2;
+                doc.text(v, M + 2 * cw + 8, yDet, { align: 'right' });
+                yDet += 6.5;
             });
-            y += alto + 8;
 
-            // ---------- Servicio a realizar ----------
+            y = Math.max(yCli, yDet) + 6;
+
+            // ===== SERVICIO A REALIZAR =====
             if (storage.servicio) {
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(9.5);
-                const lineas = doc.splitTextToSize(storage.servicio, W - 2 * M - 14);
-                const hBox = 13 + lineas.length * 4.9 + 2;
+                const lineas = doc.splitTextToSize(storage.servicio, W - 2 * M - 8);
+                const hBox = 12 + lineas.length * 4.9;
                 if (y + hBox > H - 30) { doc.addPage(); franja(); y = M + 4; }
-                doc.setDrawColor(...LINEA);
-                doc.setLineWidth(0.5);
-                doc.roundedRect(M, y, W - 2 * M, hBox, 3, 3, 'S');
-                doc.setFillColor(...ROJO);
-                doc.rect(M, y + 4, 1.6, hBox - 8, 'F');
-                doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(...GRIS);
-                doc.text('DETALLE DEL SERVICIO', M + 6, y + 8.2);
+
+                doc.setFillColor(...AMARILLO);
+                doc.rect(M, y, W - 2 * M, 6, 'F');
+                doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...NEGRO);
+                doc.text('SERVICIO A REALIZAR', M + 4, y + 4);
+
                 doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(...TEXTO);
-                lineas.forEach((l, i) => doc.text(l, M + 6, y + 14.5 + i * 4.9));
-                y += hBox + 8;
+                let yText = y + 12;
+                lineas.forEach(l => { doc.text(l, M + 4, yText); yText += 4.9; });
+                y = yText + 4;
             }
 
-            // ---------- Tabla (encabezado amarillo, texto negro) ----------
+            // ===== TABLA =====
             doc.autoTable({
                 startY: y,
                 head: [['Descripción', 'Cant.', 'Valor unit.', 'Total']],
@@ -741,25 +730,19 @@
                 ]),
                 theme: 'plain',
                 margin: { left: M, right: M, top: 20, bottom: 24 },
-                styles: { font: 'helvetica', fontSize: 9.5, cellPadding: { top: 3.6, bottom: 3.6, left: 4, right: 4 }, textColor: TEXTO, lineWidth: 0 },
-                headStyles: { fillColor: AMARILLO, textColor: NEGRO, fontStyle: 'bold', fontSize: 8.5 },
+                styles: { font: 'helvetica', fontSize: 9.5, cellPadding: { top: 4, bottom: 4, left: 4, right: 4 }, textColor: TEXTO, lineWidth: 0 },
+                headStyles: { fillColor: NEGRO, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8.5 },
+                alternateRowStyles: { fillColor: [250, 250, 245] },
                 columnStyles: {
                     0: { cellWidth: 'auto' },
                     1: { cellWidth: 20, halign: 'center' },
                     2: { cellWidth: 34, halign: 'right' },
                     3: { cellWidth: 34, halign: 'right', fontStyle: 'bold', textColor: NEGRO }
                 },
-                didParseCell: function (d) {             // encabezados alineados igual que su columna
+                didParseCell: function (d) {
                     if (d.section === 'head') d.cell.styles.halign = ['left', 'center', 'right', 'right'][d.column.index];
                 },
-                didDrawCell: function (d) {              // línea fina bajo cada fila
-                    if (d.section === 'body') {
-                        doc.setDrawColor(...LINEA);
-                        doc.setLineWidth(0.25);
-                        doc.line(d.cell.x, d.cell.y + d.cell.height, d.cell.x + d.cell.width, d.cell.y + d.cell.height);
-                    }
-                },
-                didDrawPage: function (d) {              // encabezado simple en hojas siguientes
+                didDrawPage: function (d) {
                     if (d.pageNumber > 1) {
                         franja();
                         doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(...NEGRO);
@@ -771,14 +754,14 @@
                 }
             });
 
-            // ---------- Totales y condiciones ----------
+            // ===== TOTALES =====
             let ty = doc.lastAutoTable.finalY + 10;
-            if (ty + 40 > H - 26) { doc.addPage(); franja(); ty = M + 6; }
+            if (ty + 50 > H - 26) { doc.addPage(); franja(); ty = M + 6; }
 
-            doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(...GRIS);
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...GRIS);
             doc.text('CONDICIONES', M, ty + 3);
             doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...TEXTO);
-            doc.splitTextToSize('Presupuesto válido por 30 días desde su fecha de emisión. El total incluye IVA (19%).', 84)
+            doc.splitTextToSize('Presupuesto válido por 30 días desde su fecha de emisión. Valores expresados en pesos chilenos (CLP). El total incluye IVA (19%).', 80)
                 .forEach((l, i) => doc.text(l, M, ty + 9 + i * 4.3));
 
             const bw = 80, bx = W - M - bw;
@@ -787,16 +770,17 @@
             doc.text(formatearMoneda(subtotal), W - M - 4, ty + 4, { align: 'right' });
             doc.text('IVA (19%)', bx + 4, ty + 11);
             doc.text(formatearMoneda(iva), W - M - 4, ty + 11, { align: 'right' });
+
             doc.setFillColor(...AMARILLO);
             doc.setDrawColor(...NEGRO);
-            doc.setLineWidth(0.6);
-            doc.roundedRect(bx, ty + 16, bw, 15, 3.5, 3.5, 'FD');
-            doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...NEGRO);
-            doc.text('TOTAL', bx + 6, ty + 25.4);
-            doc.setFontSize(14);
-            doc.text(formatearMoneda(total), W - M - 6, ty + 25.6, { align: 'right' });
+            doc.setLineWidth(0.8);
+            doc.roundedRect(bx, ty + 16, bw, 16, 4, 4, 'FD');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...NEGRO);
+            doc.text('TOTAL', bx + 6, ty + 26);
+            doc.setFontSize(15);
+            doc.text(formatearMoneda(total), W - M - 6, ty + 26, { align: 'right' });
 
-            // ---------- Pie de página en todas las hojas ----------
+            // ===== PIE DE PÁGINA =====
             const paginas = doc.getNumberOfPages();
             for (let i = 1; i <= paginas; i++) {
                 doc.setPage(i);
