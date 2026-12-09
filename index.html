@@ -599,8 +599,6 @@
             dom.printableBudget.innerHTML = generarHTMLPreview(true);
         }
 
-        // ---------- PDF ----------
-        // Construye el PDF (sin descargarlo). Lo usan "PDF" y "Enviar por correo".
         function construirPDF() {
             const doc = new jsPDF('p', 'mm', 'a4');
             const W = doc.internal.pageSize.getWidth();
@@ -615,114 +613,93 @@
             const fecha = ahora.toLocaleDateString('es-CL');
             const fechaLarga = ahora.toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' });
 
-            const franja = () => {
-                doc.setFillColor(...AMARILLO); doc.rect(0, 0, W * 0.7, 4, 'F');
-                doc.setFillColor(...ROJO); doc.rect(W * 0.7, 0, W * 0.3, 4, 'F');
-            };
-            franja();
+            // Marca de depuración: si ves esto en consola, estás ejecutando ESTA versión
+            console.log('%c[construirPDF] DISEÑO v8 (CLIENTE|DETALLE + ÍTEM)', 'background:#FBF04E;color:#111;padding:2px 6px;font-weight:bold');
+
+            // Franja superior
+            doc.setFillColor(...AMARILLO); doc.rect(0, 0, W * 0.7, 4, 'F');
+            doc.setFillColor(...ROJO); doc.rect(W * 0.7, 0, W * 0.3, 4, 'F');
 
             // ===== ENCABEZADO =====
             const partes = String(emp.nombre || '').toUpperCase().split(' ');
             const primero = partes.shift() || '';
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(24);
+            doc.setFontSize(22);
             doc.setTextColor(...NEGRO);
-            doc.text(primero, M, 22);
+            doc.text(primero, M, 20);
             doc.setTextColor(...ROJO);
-            doc.text(partes.join(' '), M + doc.getTextWidth(primero + ' '), 22);
+            doc.text(partes.join(' '), M + doc.getTextWidth(primero + ' '), 20);
 
-            // Datos empresa debajo del nombre
             doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9);
+            doc.setFontSize(8.5);
             doc.setTextColor(...GRIS);
-            let ly = 29;
+            let ly = 26;
             [emp.rut ? `RUT ${emp.rut}` : '', emp.direccion, emp.contacto].filter(Boolean).forEach(t => {
-                doc.splitTextToSize(String(t), W - 2 * M - 80).forEach(l => { doc.text(l, M, ly); ly += 4.5; });
+                doc.splitTextToSize(String(t), W - 2 * M - 80).forEach(l => { doc.text(l, M, ly); ly += 4.3; });
             });
 
-            // Bloque derecho: PRESUPUESTO Nº
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(9);
+            doc.setFontSize(8);
             doc.setTextColor(...GRIS);
-            doc.text('P R E S U P U E S T O', W - M, 14, { align: 'right' });
-            doc.setFontSize(26);
+            doc.text('PRESUPUESTO', W - M, 13, { align: 'right' });
+            doc.setFontSize(22);
             doc.setTextColor(...NEGRO);
-            doc.text(`Nº ${numero}`, W - M, 26, { align: 'right' });
-
+            doc.text(`Nº ${numero}`, W - M, 22, { align: 'right' });
             doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9);
+            doc.setFontSize(8.5);
             doc.setTextColor(...GRIS);
-            doc.text(fechaLarga, W - M, 33, { align: 'right' });
+            doc.text(fechaLarga, W - M, 28, { align: 'right' });
 
-            // Línea divisoria
-            const lineaY = Math.max(42, ly + 2);
-            doc.setDrawColor(...NEGRO); doc.setLineWidth(0.8);
+            const lineaY = Math.max(34, ly + 1);
+            doc.setDrawColor(...NEGRO); doc.setLineWidth(0.6);
             doc.line(M, lineaY, W - M, lineaY);
 
-            // ===== CLIENTE / DETALLES (dos columnas limpias) =====
-            let y = lineaY + 10;
-            const cw = (W - 2 * M - 8) / 2;
+            // ===== CLIENTE | DETALLE =====
+            let y = lineaY + 8;
+            const colW = (W - 2 * M - 6) / 2;
 
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(8);
             doc.setTextColor(...GRIS);
             doc.text('CLIENTE', M, y);
-            doc.text('DETALLES', M + cw + 8, y);
+            doc.text('DETALLE', M + colW + 6, y);
             doc.setDrawColor(...LINEA); doc.setLineWidth(0.3);
-            doc.line(M, y + 2, M + cw, y + 2);
-            doc.line(M + cw + 8, y + 2, M + 2 * cw + 8, y + 2);
+            doc.line(M, y + 2, M + colW, y + 2);
+            doc.line(M + colW + 6, y + 2, M + 2 * colW + 6, y + 2);
 
-            // Columna cliente
-            let yCli = y + 8;
+            let yCli = y + 8, yDet = y + 8;
+
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(11);
+            doc.setFontSize(10.5);
             doc.setTextColor(...NEGRO);
             doc.text(cli.nombre || 'No especificado', M, yCli);
-            yCli += 5.5;
+            yCli += 5;
             doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9.5);
+            doc.setFontSize(9);
             doc.setTextColor(...TEXTO);
             [cli.empresa, cli.direccion, cli.contacto].filter(Boolean).forEach(t => {
-                doc.splitTextToSize(String(t), cw - 2).forEach(l => { doc.text(l, M, yCli); yCli += 4.8; });
+                doc.splitTextToSize(String(t), colW - 2).forEach(l => { doc.text(l, M, yCli); yCli += 4.5; });
             });
 
-            // Columna detalles
-            const rx = M + cw + 8;
-            let yDet = y + 8;
-            [['Fecha de emisión', fecha], ['Válido por', '30 días'], ['Moneda', 'Pesos chilenos (CLP)']].forEach(([k, v]) => {
-                doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...GRIS);
-                doc.text(k, rx, yDet);
-                doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(...NEGRO);
-                doc.text(v, M + 2 * cw + 8, yDet, { align: 'right' });
-                yDet += 6.5;
-            });
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.setTextColor(...TEXTO);
+            if (storage.servicio) {
+                doc.splitTextToSize(storage.servicio, colW - 2).forEach(l => { doc.text(l, M + colW + 6, yDet); yDet += 4.5; });
+            } else {
+                doc.setTextColor(...GRIS);
+                doc.text('—', M + colW + 6, yDet);
+                yDet += 4.5;
+            }
 
             y = Math.max(yCli, yDet) + 6;
 
-            // ===== SERVICIO A REALIZAR =====
-            if (storage.servicio) {
-                doc.setFont('helvetica', 'normal');
-                doc.setFontSize(9.5);
-                const lineas = doc.splitTextToSize(storage.servicio, W - 2 * M - 8);
-                const hBox = 12 + lineas.length * 4.9;
-                if (y + hBox > H - 30) { doc.addPage(); franja(); y = M + 4; }
-
-                doc.setFillColor(...AMARILLO);
-                doc.rect(M, y, W - 2 * M, 6, 'F');
-                doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...NEGRO);
-                doc.text('SERVICIO A REALIZAR', M + 4, y + 4);
-
-                doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(...TEXTO);
-                let yText = y + 12;
-                lineas.forEach(l => { doc.text(l, M + 4, yText); yText += 4.9; });
-                y = yText + 4;
-            }
-
-            // ===== TABLA =====
+            // ===== TABLA con columna ÍTEM =====
             doc.autoTable({
                 startY: y,
-                head: [['Descripción', 'Cant.', 'Valor unit.', 'Total']],
-                body: storage.items.map(item => [
+                head: [['ÍTEM', 'DESCRIPCIÓN', 'CANT.', 'VALOR UNIT.', 'TOTAL']],
+                body: storage.items.map((item, i) => [
+                    String(i + 1),
                     item.descripcion,
                     String(item.cantidad),
                     formatearMoneda(item.valor),
@@ -730,21 +707,23 @@
                 ]),
                 theme: 'plain',
                 margin: { left: M, right: M, top: 20, bottom: 24 },
-                styles: { font: 'helvetica', fontSize: 9.5, cellPadding: { top: 4, bottom: 4, left: 4, right: 4 }, textColor: TEXTO, lineWidth: 0 },
-                headStyles: { fillColor: NEGRO, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8.5 },
+                styles: { font: 'helvetica', fontSize: 9, cellPadding: { top: 4, bottom: 4, left: 4, right: 4 }, textColor: TEXTO, lineWidth: 0 },
+                headStyles: { fillColor: NEGRO, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8 },
                 alternateRowStyles: { fillColor: [250, 250, 245] },
                 columnStyles: {
-                    0: { cellWidth: 'auto' },
-                    1: { cellWidth: 20, halign: 'center' },
-                    2: { cellWidth: 34, halign: 'right' },
-                    3: { cellWidth: 34, halign: 'right', fontStyle: 'bold', textColor: NEGRO }
+                    0: { cellWidth: 14, halign: 'center' },
+                    1: { cellWidth: 'auto' },
+                    2: { cellWidth: 18, halign: 'center' },
+                    3: { cellWidth: 32, halign: 'right' },
+                    4: { cellWidth: 32, halign: 'right', fontStyle: 'bold', textColor: NEGRO }
                 },
                 didParseCell: function (d) {
-                    if (d.section === 'head') d.cell.styles.halign = ['left', 'center', 'right', 'right'][d.column.index];
+                    if (d.section === 'head') d.cell.styles.halign = ['center', 'left', 'center', 'right', 'right'][d.column.index];
                 },
                 didDrawPage: function (d) {
                     if (d.pageNumber > 1) {
-                        franja();
+                        doc.setFillColor(...AMARILLO); doc.rect(0, 0, W * 0.7, 3, 'F');
+                        doc.setFillColor(...ROJO); doc.rect(W * 0.7, 0, W * 0.3, 3, 'F');
                         doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(...NEGRO);
                         doc.text(String(emp.nombre || '').toUpperCase(), M, 11);
                         doc.text(`Presupuesto Nº ${numero}`, W - M, 11, { align: 'right' });
@@ -754,15 +733,15 @@
                 }
             });
 
-            // ===== TOTALES =====
+            // ===== TOTALES + CONDICIONES =====
             let ty = doc.lastAutoTable.finalY + 10;
-            if (ty + 50 > H - 26) { doc.addPage(); franja(); ty = M + 6; }
+            if (ty + 45 > H - 26) { doc.addPage(); ty = M + 6; }
 
             doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...GRIS);
             doc.text('CONDICIONES', M, ty + 3);
             doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...TEXTO);
-            doc.splitTextToSize('Presupuesto válido por 30 días desde su fecha de emisión. Valores expresados en pesos chilenos (CLP). El total incluye IVA (19%).', 80)
-                .forEach((l, i) => doc.text(l, M, ty + 9 + i * 4.3));
+            doc.splitTextToSize('• Presupuesto válido por 30 días desde su fecha de emisión.\n• El total incluye IVA (19%).', 80)
+                .forEach((l, i) => doc.text(l, M, ty + 9 + i * 4.5));
 
             const bw = 80, bx = W - M - bw;
             doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(...TEXTO);
@@ -773,14 +752,14 @@
 
             doc.setFillColor(...AMARILLO);
             doc.setDrawColor(...NEGRO);
-            doc.setLineWidth(0.8);
-            doc.roundedRect(bx, ty + 16, bw, 16, 4, 4, 'FD');
-            doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...NEGRO);
-            doc.text('TOTAL', bx + 6, ty + 26);
-            doc.setFontSize(15);
-            doc.text(formatearMoneda(total), W - M - 6, ty + 26, { align: 'right' });
+            doc.setLineWidth(0.7);
+            doc.roundedRect(bx, ty + 16, bw, 14, 3.5, 3.5, 'FD');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...NEGRO);
+            doc.text('TOTAL', bx + 5, ty + 25);
+            doc.setFontSize(14);
+            doc.text(formatearMoneda(total), W - M - 5, ty + 25, { align: 'right' });
 
-            // ===== PIE DE PÁGINA =====
+            // ===== PIE =====
             const paginas = doc.getNumberOfPages();
             for (let i = 1; i <= paginas; i++) {
                 doc.setPage(i);
