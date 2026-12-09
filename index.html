@@ -347,13 +347,14 @@
             return { subtotal, iva, total: subtotal + iva };
         }
 
-        // Logos precargados (también funcionan offline gracias al service worker)
         let logoPDFData = null, logoEmailB64 = null;
         function urlADataURL(url) {
             return fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.blob(); })
                 .then(b => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = rej; f.readAsDataURL(b); }));
         }
         async function precargarLogos() {
+            try { logoPDFData = await urlADataURL('icons/icon-192.png'); }   // ← logo del cuerpo de correo, data URL completa
+            catch (e) { console.warn('No se pudo precargar logo para PDF:', e); }
             try { logoEmailB64 = (await urlADataURL('icons/icon-192.png')).split(',')[1]; } catch (e) { }
         }
         precargarLogos();
@@ -604,8 +605,8 @@
             const W = doc.internal.pageSize.getWidth();
             const H = doc.internal.pageSize.getHeight();
             const M = 16;
-            const NEGRO = [17, 17, 17], ROJO = [201, 48, 30], AMARILLO = [251, 240, 78];
-            const GRIS = [107, 107, 114], TEXTO = [51, 51, 56], LINEA = [230, 230, 224];
+            const NEGRO = [17, 17, 17], ROJO = [201, 48, 30];
+            const GRIS = [120, 120, 125], TEXTO = [51, 51, 56], LINEA = [220, 220, 215];
             const emp = storage.empresa, cli = storage.cliente;
             const numero = storage.ultimoNumeroPresupuesto;
             const { subtotal, iva, total } = calcularTotales();
@@ -613,12 +614,23 @@
             const fecha = ahora.toLocaleDateString('es-CL');
             const fechaLarga = ahora.toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' });
 
-            // Marca de depuración: si ves esto en consola, estás ejecutando ESTA versión
-            console.log('%c[construirPDF] DISEÑO v8 (CLIENTE|DETALLE + ÍTEM)', 'background:#FBF04E;color:#111;padding:2px 6px;font-weight:bold');
+            console.log('%c[construirPDF] v9 · sin amarillo · logo solo MOTO', 'background:#111;color:#fff;padding:2px 6px;font-weight:bold');
 
-            // Franja superior
-            doc.setFillColor(...AMARILLO); doc.rect(0, 0, W * 0.7, 4, 'F');
-            doc.setFillColor(...ROJO); doc.rect(W * 0.7, 0, W * 0.3, 4, 'F');
+            // Logo SOLO para SERVI MOTO MOLINA
+            const mostrarLogo = storage.razonSocialActual === 'servimoto' && !!logoPDFData;
+            const logoW = 22, logoH = 22;
+            let headerX = M;
+            let yNombre = 18;
+
+            if (mostrarLogo) {
+                try {
+                    doc.addImage(logoPDFData, 'PNG', M, 8, logoW, logoH);
+                    headerX = M + logoW + 6;
+                    yNombre = 20;
+                } catch (e) {
+                    console.warn('No se pudo dibujar el logo en PDF:', e);
+                }
+            }
 
             // ===== ENCABEZADO =====
             const partes = String(emp.nombre || '').toUpperCase().split(' ');
@@ -626,18 +638,19 @@
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(22);
             doc.setTextColor(...NEGRO);
-            doc.text(primero, M, 20);
+            doc.text(primero, headerX, yNombre);
             doc.setTextColor(...ROJO);
-            doc.text(partes.join(' '), M + doc.getTextWidth(primero + ' '), 20);
+            doc.text(partes.join(' '), headerX + doc.getTextWidth(primero + ' '), yNombre);
 
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(8.5);
             doc.setTextColor(...GRIS);
-            let ly = 26;
+            let ly = yNombre + 6;
             [emp.rut ? `RUT ${emp.rut}` : '', emp.direccion, emp.contacto].filter(Boolean).forEach(t => {
-                doc.splitTextToSize(String(t), W - 2 * M - 80).forEach(l => { doc.text(l, M, ly); ly += 4.3; });
+                doc.splitTextToSize(String(t), W - 2 * M - 80).forEach(l => { doc.text(l, headerX, ly); ly += 4.3; });
             });
 
+            // Bloque derecho: Nº y fecha
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(8);
             doc.setTextColor(...GRIS);
@@ -650,6 +663,7 @@
             doc.setTextColor(...GRIS);
             doc.text(fechaLarga, W - M, 28, { align: 'right' });
 
+            // Línea divisoria
             const lineaY = Math.max(34, ly + 1);
             doc.setDrawColor(...NEGRO); doc.setLineWidth(0.6);
             doc.line(M, lineaY, W - M, lineaY);
@@ -694,7 +708,7 @@
 
             y = Math.max(yCli, yDet) + 6;
 
-            // ===== TABLA con columna ÍTEM =====
+            // ===== TABLA =====
             doc.autoTable({
                 startY: y,
                 head: [['ÍTEM', 'DESCRIPCIÓN', 'CANT.', 'VALOR UNIT.', 'TOTAL']],
@@ -709,7 +723,7 @@
                 margin: { left: M, right: M, top: 20, bottom: 24 },
                 styles: { font: 'helvetica', fontSize: 9, cellPadding: { top: 4, bottom: 4, left: 4, right: 4 }, textColor: TEXTO, lineWidth: 0 },
                 headStyles: { fillColor: NEGRO, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8 },
-                alternateRowStyles: { fillColor: [250, 250, 245] },
+                alternateRowStyles: { fillColor: [248, 248, 248] },
                 columnStyles: {
                     0: { cellWidth: 14, halign: 'center' },
                     1: { cellWidth: 'auto' },
@@ -722,8 +736,6 @@
                 },
                 didDrawPage: function (d) {
                     if (d.pageNumber > 1) {
-                        doc.setFillColor(...AMARILLO); doc.rect(0, 0, W * 0.7, 3, 'F');
-                        doc.setFillColor(...ROJO); doc.rect(W * 0.7, 0, W * 0.3, 3, 'F');
                         doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(...NEGRO);
                         doc.text(String(emp.nombre || '').toUpperCase(), M, 11);
                         doc.text(`Presupuesto Nº ${numero}`, W - M, 11, { align: 'right' });
@@ -750,11 +762,12 @@
             doc.text('IVA (19%)', bx + 4, ty + 11);
             doc.text(formatearMoneda(iva), W - M - 4, ty + 11, { align: 'right' });
 
-            doc.setFillColor(...AMARILLO);
+            // TOTAL: caja negra con texto blanco (sin amarillo)
+            doc.setFillColor(...NEGRO);
             doc.setDrawColor(...NEGRO);
             doc.setLineWidth(0.7);
             doc.roundedRect(bx, ty + 16, bw, 14, 3.5, 3.5, 'FD');
-            doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...NEGRO);
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(255, 255, 255);
             doc.text('TOTAL', bx + 5, ty + 25);
             doc.setFontSize(14);
             doc.text(formatearMoneda(total), W - M - 5, ty + 25, { align: 'right' });
