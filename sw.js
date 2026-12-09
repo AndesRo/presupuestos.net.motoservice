@@ -1,5 +1,5 @@
 /* Service Worker — Presupuestos SERVI AGRO / MOTO MOLINA */
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = 'presupuestos-' + VERSION;
 
 const APP_SHELL = [
