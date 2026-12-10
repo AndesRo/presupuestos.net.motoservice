@@ -7,7 +7,7 @@
     <title>Presupuestos · SERVI AGRO & MOTO MOLINA</title>
 
     <!-- Meta tags PWA -->
-    <meta name="theme-color" content="#111111">
+    <meta name="theme-color" content="#1e40af">
     <meta name="description" content="Genera presupuestos profesionales para SERVI AGRO y SERVI MOTO MOLINA">
     <meta name="application-name" content="Presupuestos">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,19 +20,15 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="mobile-web-app-capable" content="yes">
 
-    <!-- Fuente profesional: Inter -->
+    <!-- Fuente profesional: Inter + Sora -->
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Sora:wght@500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- jsPDF y plugins -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
-
-
 </head>
 
 <body data-vista="datos">
@@ -52,18 +48,17 @@
         <div class="modal">
             <div class="confirm-icono">!</div>
             <h3 class="modal-title" id="confirmTitulo" style="text-align:center;">¿Enviar este presupuesto?</h3>
-            <p class="confirm-texto">Se enviará el PDF por correo al cliente. <b>Esta acción no se puede deshacer</b>
-            </p>
+            <p class="confirm-texto">Se enviará el PDF por correo al cliente. <b>Esta acción no se puede deshacer</b></p>
             <div id="confirmResumen" class="confirm-resumen"></div>
             <div id="confirmEstado" class="email-estado" role="status" aria-live="polite"></div>
             <div class="email-actions">
-                <button class="btn btn-secondary" id="btnCancelarEnvio" onclick="cerrarConfirmacion()">Volver y
-                    revisar</button>
-                <button class="btn btn-email" id="btnConfirmarEnvio" onclick="confirmarEnvio()"><svg class="ico"
-                        viewBox="0 0 24 24" aria-hidden="true">
+                <button class="btn btn-secondary" id="btnCancelarEnvio" onclick="cerrarConfirmacion()">Volver y revisar</button>
+                <button class="btn btn-email" id="btnConfirmarEnvio" onclick="confirmarEnvio()">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="m22 2-7 20-4-9-9-4Z" />
                         <path d="M22 2 11 13" />
-                    </svg> Sí, enviar</button>
+                    </svg> Sí, enviar
+                </button>
             </div>
         </div>
     </div>
@@ -73,12 +68,10 @@
         <header class="app-header">
             <div class="header-left">
                 <div class="header-logo" id="logoEmpresa" title="SERVIMOTO MOLINA">
-                    <span class="logo-ring"></span>
-                    <span class="logo-face"><img class="logo-img" src="logo.jpg" alt="Logo SERVIMOTO MOLINA" width="609"
-                            height="563"></span>
+                    <img class="logo-img" src="logo.jpg" alt="Logo SERVIMOTO MOLINA" width="609" height="563">
                 </div>
                 <div class="header-text">
-                    <h1>PRESUPUESTOS</h1>
+                    <h1>Presupuestos-Orden de trabajo</h1>
                     <p class="subtitle">SERVI AGRO · SERVI MOTO MOLINA</p>
                 </div>
             </div>
@@ -95,8 +88,7 @@
             <div class="panel panel-form" id="panelForm">
                 <div class="section-title">Razón social</div>
                 <div class="business-options">
-                    <button class="business-btn active" data-razon="serviagro"
-                        onclick="cambiarRazonSocial('serviagro')">
+                    <button class="business-btn active" data-razon="serviagro" onclick="cambiarRazonSocial('serviagro')">
                         <span class="servi">SERVI</span> <span class="agro">AGRO</span>
                     </button>
                     <button class="business-btn" data-razon="servimoto" onclick="cambiarRazonSocial('servimoto')">
@@ -122,7 +114,7 @@
                     <input type="text" id="empresaContacto" placeholder="contacto@empresa.com">
                 </div>
 
-                <div class="section-title" style="margin-top: 12px;">Datos del cliente</div>
+                <div class="section-title">Datos del cliente</div>
                 <div class="form-group">
                     <label>Nombre</label>
                     <input type="text" id="clienteNombre" placeholder="Juan Pérez">
@@ -136,18 +128,18 @@
                     <input type="text" id="clienteDireccion" placeholder="Calle 456, Ciudad">
                 </div>
                 <div class="form-group">
-                    <label>Correo Electronico </label>
+                    <label>Correo Electrónico</label>
                     <input type="text" id="clienteContacto" placeholder="cliente@correo.com">
                 </div>
 
-                <div class="section-title" style="margin-top: 12px;">Detalle del Servicio</div>
+                <div class="section-title">Detalle del Servicio</div>
                 <div class="form-group">
                     <label>Detalle</label>
                     <textarea id="servicioDescripcion" rows="4" maxlength="1000"
-                        placeholder="Aqui detalle del servicio... "></textarea>
+                        placeholder="Aquí detalle del servicio..."></textarea>
                 </div>
 
-                <div class="section-title" style="margin-top: 12px;">Agregar item</div>
+                <div class="section-title">Agregar item</div>
                 <div class="form-group">
                     <label>Descripción</label>
                     <input type="text" id="itemDescripcion" placeholder="Servicio / producto">
@@ -162,23 +154,25 @@
                         <input type="number" id="itemValor" placeholder="0" min="0" step="1000">
                     </div>
                 </div>
-                <button class="btn btn-primary" onclick="agregarItem()"><svg class="ico" viewBox="0 0 24 24"
-                        aria-hidden="true">
+                <button class="btn btn-primary" onclick="agregarItem()">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M5 12h14" />
                         <path d="M12 5v14" />
-                    </svg> Agregar item</button>
+                    </svg> Agregar item
+                </button>
 
                 <div id="recentItems" class="recent-items" style="display: none;">
                     <div class="recent-items-title">Items recientes</div>
                     <div id="recentItemsList"></div>
                 </div>
 
-                <button class="btn btn-danger" onclick="limpiarFormulario()"><svg class="ico" viewBox="0 0 24 24"
-                        aria-hidden="true">
+                <button class="btn btn-danger" onclick="limpiarFormulario()">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 6h18" />
                         <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
                         <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                    </svg> Limpiar presupuesto</button>
+                    </svg> Limpiar presupuesto
+                </button>
             </div>
 
             <!-- Panel derecho: vista previa -->
@@ -195,23 +189,26 @@
                 </div>
 
                 <div class="export-buttons">
-                    <button class="btn btn-success" onclick="generarPDF()"><svg class="ico" viewBox="0 0 24 24"
-                            aria-hidden="true">
+                    <button class="btn btn-success" onclick="generarPDF()">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                             <polyline points="7 10 12 15 17 10" />
                             <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg> PDF</button>
-                    <button class="btn btn-print" onclick="imprimirPresupuesto()"><svg class="ico" viewBox="0 0 24 24"
-                            aria-hidden="true">
+                        </svg> PDF
+                    </button>
+                    <button class="btn btn-print" onclick="imprimirPresupuesto()">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                             <polyline points="6 9 6 2 18 2 18 9" />
                             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                             <rect x="6" y="14" width="12" height="8" />
-                        </svg> Imprimir</button>
-                    <button class="btn btn-email" onclick="enviarPresupuesto()"><svg class="ico" viewBox="0 0 24 24"
-                            aria-hidden="true">
+                        </svg> Imprimir
+                    </button>
+                    <button class="btn btn-email" onclick="enviarPresupuesto()">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="2" y="4" width="20" height="16" rx="2" />
                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                        </svg> Enviar por correo</button>
+                        </svg> Enviar por correo
+                    </button>
                 </div>
             </div>
         </div>
@@ -219,21 +216,24 @@
 
     <!-- Navbar inferior (móvil) -->
     <nav class="bottom-nav" aria-label="Navegación principal">
-        <button class="nav-item active" data-tab="datos" onclick="cambiarVista('datos')"><svg class="ico"
-                viewBox="0 0 24 24" aria-hidden="true">
+        <button class="nav-item active" data-tab="datos" onclick="cambiarVista('datos')">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 20h9" />
                 <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-            </svg><span>Datos</span></button>
-        <button class="nav-item" data-tab="previa" onclick="cambiarVista('previa')"><svg class="ico" viewBox="0 0 24 24"
-                aria-hidden="true">
+            </svg><span>Datos</span>
+        </button>
+        <button class="nav-item" data-tab="previa" onclick="cambiarVista('previa')">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                 <circle cx="12" cy="12" r="3" />
-            </svg><span>Vista previa</span></button>
-        <button class="nav-item nav-cta" onclick="enviarPresupuesto()"><svg class="ico" viewBox="0 0 24 24"
-                aria-hidden="true">
+            </svg><span>Vista previa</span>
+        </button>
+        <button class="nav-item nav-cta" onclick="enviarPresupuesto()">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg><span>Enviar</span></button>
+            </svg><span>Enviar</span>
+        </button>
     </nav>
 
     <!-- Contenedor oculto para impresión -->
@@ -241,7 +241,7 @@
 
     <script>
         // ============================================================
-        //  JAVASCRIPT MEJORADO Y MODULAR
+        //  JAVASCRIPT — sin cambios funcionales (mismos IDs, mismas funciones)
         // ============================================================
 
         const { jsPDF } = window.jspdf;
@@ -266,13 +266,9 @@
             }
         };
 
-        // ---------- ENVÍO DE CORREO (Google Apps Script) ----------
-        // Pega aquí la URL del despliegue web de Apps Script (termina en /exec)
-        // y el mismo TOKEN que guardaste en las Propiedades del script.
-        // Ver INSTALACION-ENVIO-CORREO.md
         const EMAIL_CONFIG = {
-            endpoint: 'https://script.google.com/macros/s/AKfycbyH8gTG-pR3nAmvs8U2MUYrSMHdnp2gRWtliITVelktzQ7d63hT-CflXo92Qno885GWRA/exec',   // ej: 'https://script.google.com/macros/s/AKfycb.../exec'
-            token: 'laboratorioprueba007898'       // ej: 'una-clave-larga-y-aleatoria'
+            endpoint: 'https://script.google.com/macros/s/AKfycbyH8gTG-pR3nAmvs8U2MUYrSMHdnp2gRWtliITVelktzQ7d63hT-CflXo92Qno885GWRA/exec',
+            token: 'laboratorioprueba007898'
         };
         let enviandoCorreo = false;
 
@@ -340,7 +336,6 @@
             return '$' + Number(valor).toLocaleString('es-CL');
         }
 
-        // Totales en un solo lugar (IVA redondeado a pesos enteros) para que vista previa, PDF y correo coincidan
         function calcularTotales() {
             const subtotal = Math.round(storage.items.reduce((s, i) => s + i.cantidad * i.valor, 0));
             const iva = Math.round(subtotal * 0.19);
@@ -353,8 +348,7 @@
                 .then(b => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = rej; f.readAsDataURL(b); }));
         }
         async function precargarLogos() {
-            try { logoPDFData = await urlADataURL('icons/icon-192.png'); }   // ← logo del cuerpo de correo, data URL completa
-            catch (e) { console.warn('No se pudo precargar logo para PDF:', e); }
+            try { logoPDFData = await urlADataURL('icons/icon-192.png'); } catch (e) { }
             try { logoEmailB64 = (await urlADataURL('icons/icon-192.png')).split(',')[1]; } catch (e) { }
         }
         precargarLogos();
@@ -363,13 +357,10 @@
             return String(texto).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
-        // ---------- LOGO DINÁMICO ----------
         function actualizarLogo(razon) {
-            // El logo real (logo.jpg) ya está en el HTML; solo marcamos la razón activa
             dom.logoEmpresa.dataset.razon = razon;
         }
 
-        // Navegación entre paneles en móvil (barra inferior)
         function cambiarVista(vista) {
             document.body.dataset.vista = vista;
             document.querySelectorAll('.nav-item[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === vista));
@@ -379,7 +370,7 @@
         function guardarDatos() {
             try {
                 localStorage.setItem('presupuestoData', JSON.stringify(storage));
-            } catch (e) { /* ignora */ }
+            } catch (e) { }
         }
 
         function cargarDatos() {
@@ -387,14 +378,12 @@
                 const raw = localStorage.getItem('presupuestoData');
                 if (raw) {
                     const guardado = JSON.parse(raw);
-                    // Fusión con valores por defecto
                     storage = {
                         ...DEFAULT_STATE,
                         ...guardado,
                         empresa: { ...DEFAULT_STATE.empresa, ...(guardado.empresa || {}) },
                         cliente: { ...DEFAULT_STATE.cliente, ...(guardado.cliente || {}) }
                     };
-                    // Asegurar que la razón social existe
                     if (!RAZONES_SOCIALES[storage.razonSocialActual]) {
                         storage.razonSocialActual = 'serviagro';
                         storage.empresa = { ...RAZONES_SOCIALES.serviagro };
@@ -411,21 +400,16 @@
             actualizarLogo(storage.razonSocialActual);
         }
 
-        // ---------- UI ----------
         function actualizarUI() {
             const razon = storage.razonSocialActual;
-            // Botones
             document.querySelectorAll('.business-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.razon === razon);
             });
-            // Badge
             dom.currentBusiness.innerHTML = RAZONES_SOCIALES[razon].nombreFormateado;
-            // Campos empresa
             dom.empresaNombre.value = storage.empresa.nombre || '';
             dom.empresaRut.value = storage.empresa.rut || '';
             dom.empresaDireccion.value = storage.empresa.direccion || '';
             dom.empresaContacto.value = storage.empresa.contacto || '';
-            // Cliente
             dom.clienteNombre.value = storage.cliente.nombre || '';
             dom.clienteEmpresa.value = storage.cliente.empresa || '';
             dom.clienteDireccion.value = storage.cliente.direccion || '';
@@ -434,7 +418,6 @@
             actualizarPreview();
         }
 
-        // ---------- CAMBIAR RAZÓN SOCIAL ----------
         function cambiarRazonSocial(razon) {
             if (razon === storage.razonSocialActual) return;
             storage.razonSocialActual = razon;
@@ -445,7 +428,6 @@
             mostrarMensaje(`✓ Cambiado a ${RAZONES_SOCIALES[razon].nombre}`);
         }
 
-        // ---------- ITEMS ----------
         function agregarItem() {
             const desc = dom.itemDescripcion.value.trim();
             const cant = parseInt(dom.itemCantidad.value) || 1;
@@ -454,14 +436,8 @@
             if (!desc) { mostrarMensaje('❌ Ingresa una descripción', 'error'); return; }
             if (val <= 0) { mostrarMensaje('❌ El valor debe ser mayor a 0', 'error'); return; }
 
-            const item = {
-                id: Date.now(),
-                descripcion: desc,
-                cantidad: cant,
-                valor: val
-            };
+            const item = { id: Date.now(), descripcion: desc, cantidad: cant, valor: val };
             storage.items.push(item);
-            // Recientes
             storage.itemsRecientes.unshift({ descripcion: desc, valor: val });
             if (storage.itemsRecientes.length > 5) storage.itemsRecientes.pop();
 
@@ -481,7 +457,6 @@
             mostrarMensaje('✓ Item eliminado');
         }
 
-        // Vacía ítems, cliente y servicio (no toca los datos de la empresa ni el número)
         function vaciarDatosPresupuesto() {
             storage.items = [];
             storage.cliente = { nombre: '', empresa: '', direccion: '', contacto: '' };
@@ -512,9 +487,7 @@
             }
             dom.recentItems.style.display = 'block';
             dom.recentItemsList.innerHTML = storage.itemsRecientes.map((item, i) =>
-                `<div class="recent-item" onclick="usarItemReciente(${i})">
-                    ${item.descripcion} · ${formatearMoneda(item.valor)}
-                </div>`
+                `<div class="recent-item" onclick="usarItemReciente(${i})">${item.descripcion} · ${formatearMoneda(item.valor)}</div>`
             ).join('');
         }
 
@@ -600,6 +573,7 @@
             dom.printableBudget.innerHTML = generarHTMLPreview(true);
         }
 
+        // ---------- PDF ----------
         function construirPDF() {
             const doc = new jsPDF('p', 'mm', 'a4');
             const W = doc.internal.pageSize.getWidth();
@@ -617,10 +591,7 @@
 
             const mostrarLogo = storage.razonSocialActual === 'servimoto' && !!logoPDFData;
 
-            // ===== ENCABEZADO =====
             let y = M;
-
-            // Logo (solo MOTO MOLINA)
             let headerX = M;
             if (mostrarLogo) {
                 try {
@@ -629,13 +600,11 @@
                 } catch (e) { console.warn('Logo no dibujado:', e); }
             }
 
-            // Nombre empresa (letra normal)
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(14);
             doc.setTextColor(...NEGRO);
             doc.text(String(emp.nombre || '').toUpperCase(), headerX, y + 6);
 
-            // Datos empresa (9pt)
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9);
             doc.setTextColor(...GRIS);
@@ -644,7 +613,6 @@
                 doc.text(l, headerX, y + 11 + i * 4);
             });
 
-            // Nº y fecha (derecha, letra normal)
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(11);
             doc.setTextColor(...NEGRO);
@@ -655,16 +623,12 @@
             doc.text(fechaLarga, W - M, y + 11, { align: 'right' });
 
             y += mostrarLogo ? 22 : 18;
-
-            // Línea divisoria fina
             doc.setDrawColor(...NEGRO);
             doc.setLineWidth(0.4);
             doc.line(M, y, W - M, y);
             y += 7;
 
-            // ===== CLIENTE | DETALLE (dos columnas) =====
             const colW = (W - 2 * M - 8) / 2;
-
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(9);
             doc.setTextColor(...GRIS);
@@ -675,10 +639,8 @@
             doc.setLineWidth(0.3);
             doc.line(M, y + 2, M + colW, y + 2);
             doc.line(M + colW + 8, y + 2, M + 2 * colW + 8, y + 2);
-
             y += 7;
 
-            // Valores cliente (izquierda)
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(10);
             doc.setTextColor(...NEGRO);
@@ -692,7 +654,6 @@
                 doc.splitTextToSize(String(t), colW - 2).forEach(l => { doc.text(l, M, yCli); yCli += 4; });
             });
 
-            // Servicio (derecha)
             let yDet = y;
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9);
@@ -710,7 +671,6 @@
 
             y = Math.max(yCli, yDet) + 8;
 
-            // ===== TABLA con ÍTEM y totales embebidos =====
             const body = storage.items.map((item, i) => [
                 String(i + 1),
                 item.descripcion,
@@ -719,7 +679,6 @@
                 formatearMoneda(item.cantidad * item.valor)
             ]);
 
-            // Filas de totales dentro de la tabla (label abarca cols 0-3)
             body.push([
                 { content: 'Subtotal', colSpan: 4, styles: { halign: 'right', fontStyle: 'bold' } },
                 { content: formatearMoneda(subtotal), styles: { fontStyle: 'bold', halign: 'right' } }
@@ -772,7 +731,6 @@
                 }
             });
 
-            // ===== CONDICIONES =====
             let ty = doc.lastAutoTable.finalY + 10;
             if (ty + 25 > H - 15) { doc.addPage(); ty = M + 4; }
 
@@ -787,7 +745,6 @@
             doc.text('* Presupuesto válido por 30 días desde su fecha de emisión.', M, ty + 6);
             doc.text('* El total incluye IVA (19%).', M, ty + 11);
 
-            // ===== PIE (solo número de página) =====
             const paginas = doc.getNumberOfPages();
             for (let i = 1; i <= paginas; i++) {
                 doc.setPage(i);
@@ -804,6 +761,7 @@
                 nombreArchivo: `Presupuesto_${numero}_${fecha.replace(/\//g, '-')}.pdf`
             };
         }
+
         function generarPDF() {
             if (!storage.items.length) {
                 mostrarMensaje('❌ Agrega items primero', 'error');
@@ -812,31 +770,12 @@
             const { doc, nombreArchivo } = construirPDF();
             doc.save(nombreArchivo);
             mostrarMensaje('✓ PDF generado');
-
-            // Incrementar número (solo si se generó con éxito)
             storage.ultimoNumeroPresupuesto++;
             guardarDatos();
             actualizarPreview();
         }
 
-        // Función para escribir "SERVI" en negrita y el resto en rojo
-        function escribirTextoConEstilosPDF(doc, texto, x, y) {
-            const partes = texto.split(' ');
-            if (partes[0] === 'SERVI' && partes.length > 1) {
-                doc.setFont('helvetica', 'bold');
-                doc.text('SERVI', x, y);
-                const ancho = doc.getTextWidth('SERVI');
-                doc.setFont('helvetica', 'normal');
-                doc.setTextColor(230, 126, 34); // color acento
-                const resto = partes.slice(1).join(' ');
-                doc.text(resto, x + ancho + 2, y);
-                doc.setTextColor(0); // restaurar
-            } else {
-                doc.text(texto, x, y);
-            }
-        }
-
-        // ---------- IMPRESIÓN ----------
+        // ---------- IMPRESIÓN (colores actualizados, lógica intacta) ----------
         function imprimirPresupuesto() {
             if (!storage.items.length) {
                 mostrarMensaje('❌ Agrega items primero', 'error');
@@ -851,19 +790,19 @@
                     * { box-sizing: border-box; }
                     body { font-family: Arial, Helvetica, sans-serif; margin: 20px; color: #111; }
                     .budget-preview { max-width: 210mm; margin: 0 auto; }
-                    .budget-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 18px; }
-                    .budget-company { font-size: 20px; font-weight: 800; }
-                    .budget-company .agro, .budget-company .moto { color: #C9301E; }
-                    .budget-number { background: #FBF04E; color: #000; border: 2px solid #000; padding: 5px 14px; border-radius: 20px; font-weight: 800; }
+                    .budget-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 18px; }
+                    .budget-company { font-size: 16px; font-weight: 700; }
+                    .budget-company .agro, .budget-company .moto { color: #1e40af; }
+                    .budget-number { background: #1e40af; color: #fff; padding: 5px 14px; border-radius: 6px; font-weight: 600; }
                     .budget-details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
                     .detail-label { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: #555; }
-                    .detail-value { font-weight: 700; }
+                    .detail-value { font-weight: 600; }
                     .table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 18px; }
-                    .table th { background: #FBF04E; color: #000; text-align: left; padding: 9px 10px; font-size: 11px; text-transform: uppercase; border-bottom: 2px solid #000; }
+                    .table th { background: #0f172a; color: #fff; text-align: left; padding: 9px 10px; font-size: 11px; text-transform: uppercase; }
                     .table td { padding: 9px 10px; border-bottom: 1px solid #ccc; }
-                    .budget-totals { border: 2px solid #000; border-radius: 8px; padding: 14px 18px; margin-top: 10px; }
+                    .budget-totals { border: 2px solid #0f172a; border-radius: 6px; padding: 14px 18px; margin-top: 10px; }
                     .total-row { display: flex; justify-content: space-between; margin: 4px 0; }
-                    .total-row:last-child { font-size: 18px; font-weight: 800; border-top: 2px solid #000; padding-top: 8px; margin-top: 8px; }
+                    .total-row:last-child { font-size: 17px; font-weight: 700; border-top: 2px solid #0f172a; padding-top: 8px; margin-top: 8px; }
                     @media print { body { margin: 0; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
                 </style>
                 </head>
@@ -882,18 +821,16 @@
             `;
             win.document.write(contenido);
             win.document.close();
-            // Incrementar número al imprimir
             storage.ultimoNumeroPresupuesto++;
             guardarDatos();
             actualizarPreview();
             mostrarMensaje('✓ Impresión enviada');
         }
 
-        // ---------- CORREO: envío directo desde la vista previa ----------
+        // ---------- CORREO ----------
         const REGEX_EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[A-Za-z]{2,}$/;
         let destinoEnvio = '';
 
-        // Aviso flotante visible en cualquier pestaña (también en móvil)
         let toastTimer = null;
         function avisar(texto, tipo = 'ok') {
             const t = dom.toastGlobal;
@@ -903,7 +840,6 @@
             toastTimer = setTimeout(() => t.classList.remove('show'), 4200);
         }
 
-        // Estado dentro de la ventana de confirmación: '' | 'enviando' | 'error'
         function setEstadoEnvio(estado, texto = '') {
             dom.confirmEstado.className = 'email-estado' + (estado ? ' ' + estado : '');
             dom.confirmEstado.textContent = estado === 'enviando' ? '⏳ Generando PDF y enviando…' : texto;
@@ -913,7 +849,6 @@
             dom.btnConfirmarEnvio.innerHTML = estado === 'enviando' ? 'Enviando…' : dom.btnConfirmarEnvio.dataset.html;
         }
 
-        // Aviso persistente (queda en pantalla y se guarda) del último presupuesto enviado
         function mostrarUltimoEnvio() {
             const u = storage.ultimoEnvio;
             if (!u) { dom.ultimoEnvio.style.display = 'none'; return; }
@@ -927,7 +862,6 @@
             return match ? match[0] : '';
         }
 
-        // Paso 1 (botón "Enviar por correo"): validar y pedir confirmación
         function enviarPresupuesto() {
             if (enviandoCorreo) return;
             if (!storage.items.length) { avisar('❌ Agrega items primero', 'error'); return; }
@@ -954,7 +888,7 @@
         }
 
         function cerrarConfirmacion() {
-            if (enviandoCorreo) return;          // no cerrar mientras se envía
+            if (enviandoCorreo) return;
             dom.confirmModal.classList.remove('show');
             setEstadoEnvio('');
         }
@@ -963,7 +897,6 @@
             ejecutarEnvio();
         }
 
-        // Paso 2 ("Sí, enviar"): envío real
         async function ejecutarEnvio() {
             if (enviandoCorreo) return;
             const destinatario = destinoEnvio;
@@ -980,7 +913,6 @@
                 const totales = calcularTotales();
                 const pdfBase64 = doc.output('datauristring').split(',')[1];
 
-                // text/plain evita el preflight CORS, que Apps Script no soporta
                 const resp = await fetch(EMAIL_CONFIG.endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1012,7 +944,6 @@
                 const res = await resp.json();
                 if (!res.ok) throw new Error(res.error || 'El servidor rechazó el envío');
 
-                // Éxito: avanzar el número, guardar el aviso y dejar el formulario limpio
                 storage.ultimoEnvio = {
                     numero,
                     to: destinatario,
@@ -1026,7 +957,7 @@
                 actualizarPreview();
                 mostrarItemsRecientes();
                 mostrarUltimoEnvio();
-                cambiarVista('previa');            // en móvil, muestra la confirmación
+                cambiarVista('previa');
                 avisar(`✓ Presupuesto Nº ${numero} enviado a ${destinatario}. Formulario limpiado.`);
             } catch (e) {
                 const msg = e.name === 'AbortError'
@@ -1074,7 +1005,6 @@
             deferredPrompt = null;
         });
 
-        // iPhone/iPad (Safari) no dispara 'beforeinstallprompt': mostrar instrucciones manuales
         (function () {
             const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
                 (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1095,7 +1025,6 @@
         // ---------- INICIALIZACIÓN ----------
         document.addEventListener('DOMContentLoaded', () => {
             cargarDatos();
-            // Listeners para cambios en campos de empresa/cliente
             ['empresaNombre', 'empresaRut', 'empresaDireccion', 'empresaContacto'].forEach(id => {
                 dom[id].addEventListener('change', function () {
                     storage.empresa[this.id.replace('empresa', '').toLowerCase()] = this.value;
